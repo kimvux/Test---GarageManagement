@@ -14,7 +14,14 @@ const { Pool } = require('pg');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
+// Khoá ký JWT: bắt buộc đặt biến môi trường khi chạy thật (production).
+// Nếu để khoá mặc định, ai biết nó cũng tự tạo được token Quản lý.
+if (!process.env.JWT_SECRET && process.env.NODE_ENV === 'production') {
+  console.error('❌ Thiếu biến môi trường JWT_SECRET. Đặt chuỗi ngẫu nhiên tối thiểu 32 ký tự rồi khởi động lại.');
+  process.exit(1);
+}
 const JWT_SECRET = process.env.JWT_SECRET || 'autocare_dev_secret_change_me';
+if (!process.env.JWT_SECRET) console.warn('⚠️  Đang dùng JWT_SECRET mặc định (chỉ dành cho máy phát triển).');
 
 // ── Middleware ────────────────────────────────────────────────
 app.use(cors());
@@ -51,6 +58,13 @@ class HttpError extends Error {
 
 function sendError(res, e) {
   if (e instanceof HttpError) return res.status(e.status).json({ error: e.message });
+  res.status(500).json({ error: e.message });
+}
+
+// Lỗi khi xoá: bản ghi đang được dùng ở bảng khác (khoá ngoại) → 400 thay vì 500 lộ lỗi CSDL
+function sendDeleteError(res, e, inUseMessage) {
+  if (e.code === '23503') return res.status(400).json({ error: inUseMessage });
+  if (e.code === '22P02') return res.status(400).json({ error: 'Mã không hợp lệ' });
   res.status(500).json({ error: e.message });
 }
 
@@ -352,7 +366,7 @@ app.delete('/api/users/:id', auth, adminOnly, async (req, res) => {
     if (Number(req.params.id) === req.user.id) return res.status(400).json({ error: 'Không thể xóa chính mình' });
     await pool.query(`DELETE FROM users WHERE id = $1`, [req.params.id]);
     res.json({ message: 'Đã xóa' });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { sendDeleteError(res, e, 'Nhân viên đã tạo phiếu sửa chữa hoặc hóa đơn, không thể xóa'); }
 });
 
 // ── CUSTOMERS ────────────────────────────────────────────────
@@ -406,7 +420,7 @@ app.delete('/api/customers/:id', auth, async (req, res) => {
   try {
     await pool.query(`DELETE FROM customers WHERE id = $1`, [req.params.id]);
     res.json({ message: 'Đã xóa' });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { sendDeleteError(res, e, 'Khách hàng đang có phiếu sửa chữa hoặc lịch hẹn, không thể xóa'); }
 });
 
 // ── VEHICLES ──────────────────────────────────────────────────
@@ -458,7 +472,7 @@ app.delete('/api/vehicles/:id', auth, async (req, res) => {
   try {
     await pool.query(`DELETE FROM vehicles WHERE id = $1`, [req.params.id]);
     res.json({ message: 'Đã xóa' });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { sendDeleteError(res, e, 'Xe đang có phiếu sửa chữa hoặc lịch hẹn, không thể xóa'); }
 });
 
 // ── SERVICES ──────────────────────────────────────────────────
@@ -496,7 +510,7 @@ app.delete('/api/services/:id', auth, adminOnly, async (req, res) => {
   try {
     await pool.query(`DELETE FROM services WHERE id = $1`, [req.params.id]);
     res.json({ message: 'Đã xóa' });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { sendDeleteError(res, e, 'Dịch vụ đã được dùng trong phiếu sửa chữa, không thể xóa (hãy chuyển sang tạm ngưng)'); }
 });
 
 // ── PARTS ────────────────────────────────────────────────────
@@ -891,6 +905,23 @@ app.post('/api/appointments', auth, async (req, res) => {
   try {
     const { customer_id, vehicle_id, scheduled_at, note } = req.body;
     if (!customer_id || !scheduled_at) return res.status(400).json({ error: 'Thiếu thông tin' });
+    if (!isId(customer_id) || (vehicle_id && !isId(vehicle_id))) {
+      return res.status(400).json({ error: 'Mã khách hàng hoặc mã xe không hợp lệ' });
+    }
+    if (typeof scheduled_at !== 'string' || Number.isNaN(Date.parse(scheduled_at))) {
+      return res.status(400).json({ error: 'Thời gian hẹn không hợp lệ' });
+    }
+
+    const { rows: cust } = await pool.query(`SELECT id FROM customers WHERE id = $1`, [customer_id]);
+    if (!cust[0]) return res.status(404).json({ error: 'Khách hàng không tồn tại' });
+    if (vehicle_id) {
+      const { rows: veh } = await pool.query(`SELECT customer_id FROM vehicles WHERE id = $1`, [vehicle_id]);
+      if (!veh[0]) return res.status(404).json({ error: 'Xe không tồn tại' });
+      if (veh[0].customer_id !== Number(customer_id)) {
+        return res.status(400).json({ error: 'Xe không thuộc khách hàng được chọn' });
+      }
+    }
+
     const { rows } = await pool.query(`
       INSERT INTO appointments (customer_id, vehicle_id, scheduled_at, note)
       VALUES ($1,$2,$3,$4) RETURNING id
@@ -899,19 +930,46 @@ app.post('/api/appointments', auth, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// Quy tắc trạng thái lịch hẹn: chờ xác nhận → đã xác nhận → hoàn thành; huỷ được trước khi hoàn thành
+const APPT_TRANSITIONS = {
+  cho_xac_nhan: ['da_xac_nhan', 'huy'],
+  da_xac_nhan:  ['hoan_thanh', 'huy'],
+  hoan_thanh:   [],
+  huy:          [],
+};
+const APPT_LABEL = { cho_xac_nhan: 'Chờ xác nhận', da_xac_nhan: 'Đã xác nhận', hoan_thanh: 'Hoàn thành', huy: 'Hủy' };
+
+async function changeAppointmentStatus(id, status) {
+  if (!isId(id)) throw new HttpError(404, 'Không tìm thấy lịch hẹn');
+  return inTransaction(async client => {
+    const { rows } = await client.query(`SELECT status FROM appointments WHERE id = $1 FOR UPDATE`, [id]);
+    if (!rows[0]) throw new HttpError(404, 'Không tìm thấy lịch hẹn');
+    const current = rows[0].status;
+    if (current === status) return;
+    if (!(APPT_TRANSITIONS[current] || []).includes(status)) {
+      throw new HttpError(400, `Không thể chuyển lịch hẹn từ "${APPT_LABEL[current] || current}" sang "${APPT_LABEL[status]}"`);
+    }
+    await client.query(`UPDATE appointments SET status=$1 WHERE id=$2`, [status, id]);
+  });
+}
+
 app.put('/api/appointments/:id/confirm', auth, async (req, res) => {
   try {
-    await pool.query(`UPDATE appointments SET status='da_xac_nhan' WHERE id=$1`, [req.params.id]);
+    await changeAppointmentStatus(req.params.id, 'da_xac_nhan');
     res.json({ message: 'Đã xác nhận' });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { sendError(res, e); }
 });
 
 app.put('/api/appointments/:id/status', auth, async (req, res) => {
   try {
     const { status } = req.body;
-    await pool.query(`UPDATE appointments SET status=$1 WHERE id=$2`, [status, req.params.id]);
+    if (!status) return res.status(400).json({ error: 'Thiếu thông tin' });
+    if (!Object.keys(APPT_TRANSITIONS).includes(status)) {
+      return res.status(400).json({ error: 'Trạng thái không hợp lệ' });
+    }
+    await changeAppointmentStatus(req.params.id, status);
     res.json({ message: 'Đã cập nhật' });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) { sendError(res, e); }
 });
 
 // ── REPORTS ───────────────────────────────────────────────────
