@@ -102,9 +102,23 @@ Lượt chạy riêng đã hoàn tất: **5 ca, 4 Pass / 1 Fail / 0 Pending / 0 
 
 Bốn ca còn lại Pass: số khách hàng, phiếu đang xử lý, doanh thu hôm nay và doanh thu tháng này.
 
+## Trạng thái xử lý sau khi sửa ứng dụng – 26/11/2026
+
+Sửa ở nhánh `main` (commit `ea8a671`), merge vào `test`, chạy lại `npm test` (xem [VERIFICATION.md](VERIFICATION.md)): **82 ca, 78 Pass, 4 Fail**. Mỗi lỗi dưới đây được chuyển trạng thái theo đúng mã TC đã Pass lại; một test Pass không tự xác nhận các lỗi khác cùng nguyên nhân.
+
+| Nhóm | Đã sửa, retest Pass | Còn mở |
+|---|---|---|
+| TC-AUTH | BUG-AUTH-002, 003, 004 | BUG-AUTH-001 (token 8 giờ thay vì 12 giờ) |
+| TC-ORD | BUG-ORD-001 … 012 (cả 12) | — |
+| TC-PRT | BUG-PRT-001 … 006, 008, 009, 011, 013 | BUG-PRT-007 (xoá dòng không tồn tại trả 200), BUG-PRT-010 (nhập kho phụ tùng không tồn tại trả 200), BUG-PRT-012 (`min_stock = 0` lưu thành 5) |
+| TC-INV | BUG-INV-001 … 010 (cả 10, gồm thêm phương thức Thẻ) | — |
+| Dashboard | — | BUG-DASH-001 (thiếu thẻ Số xe) |
+
+Tổng: **35 lỗi đã sửa**, **4 lỗi P1 còn mở** (mức ảnh hưởng nhỏ, giữ lại có chủ đích) và 1 lỗi Dashboard còn mở. Trạng thái các lỗi còn mở vẫn là New.
+
 ## Xử lý và retest
 
 1. Nhóm đánh giá từng phát hiện New và chuyển Confirmed/Cannot Reproduce theo quy trình trong PDF; giữ liên kết mã TC và bằng chứng.
-2. Sửa ứng dụng theo expected đã có trong PDF/SRS; giữ nguyên assertion khi sản phẩm sai yêu cầu. Các file backend/frontend trong gói sửa test này không thay đổi.
+2. Sửa ứng dụng theo expected đã có trong PDF/SRS; giữ nguyên assertion khi sản phẩm sai yêu cầu. Các file backend/frontend trong gói sửa test này không thay đổi (lượt 11/11/2026).
 3. Chạy lại `npm test` trên phiên bản sản phẩm đã sửa. Giữ bản báo cáo mới trong thư mục xác minh riêng để so sánh với lượt 11/11/2026.
 4. Khi retest Pass, cập nhật trạng thái xử lý của đúng bug; một test Pass không tự xác nhận tất cả lỗi cùng nguyên nhân đã được sửa.

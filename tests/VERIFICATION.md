@@ -2,6 +2,35 @@
 
 Repo nguồn: `kimvux/Test---GarageManagement`, nhánh `test`, commit `a408c91f5234dc74e0de913095ca53d7a79e9156`. Mã backend/frontend giữ nguyên. Thay đổi nằm trong `tests/`.
 
+## Lượt chạy lại sau khi sửa ứng dụng – 26/11/2026
+
+Sau khi nhánh `main` sửa các lỗi nghiệp vụ (commit `ea8a671`) và được merge vào `test` (`90ce04d`), bộ test được chạy lại toàn bộ. Mã `backend/` và `frontend/` trong nhánh này **đã khác** lượt 11/11/2026; phần bên dưới mô tả lượt cũ.
+
+| Nhóm | Tổng | Pass | Fail |
+|---|---:|---:|---:|
+| P1 (82 mã trong PDF) | 82 | **78** | 4 |
+| Dashboard bổ sung (chạy riêng) | 5 | 4 | 1 |
+
+**Pending 0, Skipped 0.** So với lượt 11/11/2026 (43 Pass / 39 Fail): 35 lỗi đã được sửa và Pass lại. Fail còn lại đều là `AssertionError` ở lỗi nhỏ được giữ lại có chủ đích, assertion không bị sửa để cho qua:
+
+| Mã TC | Mã lỗi | Hiện trạng |
+|---|---|---|
+| TC-AUTH-11 | BUG-AUTH-001 | Token hết hạn sau 8 giờ, SRS yêu cầu 12 giờ |
+| TC-PRT-11 | BUG-PRT-007 | Xoá dòng phụ tùng không tồn tại trả 200, mong đợi 404 |
+| TC-PRT-17 | BUG-PRT-010 | Nhập kho phụ tùng không tồn tại trả 200, mong đợi 404 |
+| TC-PRT-20 | BUG-PRT-012 | `min_stock = 0` bị lưu thành 5 |
+| TC-DASH-02 | BUG-DASH-001 | Dashboard chưa có thẻ Số xe (nhóm bổ sung) |
+
+Thay đổi trong `tests/` ở lượt này: `cypress/support/commands.js` — lệnh `loginLocal` chỉ chờ request `/api/users` khi đăng nhập bằng Quản lý. Danh sách nhân viên nay chỉ dành cho Quản lý (TC-AUTH-18) nên giao diện không còn gọi API này với Lễ tân; nếu vẫn chờ, các test UI đăng nhập bằng Lễ tân sẽ treo ở hook. Không sửa expected hay assertion của TC nào.
+
+Bằng chứng: [P1 JSON](verification/2026-11-26/p1-results.json), [P1 Markdown](verification/2026-11-26/p1-results.md), [P1 CSV](verification/2026-11-26/p1-results.csv), [Dashboard](verification/2026-11-26/dashboard-results.md).
+
+Môi trường lượt này: Linux x64, Node 22.23.5, Cypress 13.17.0 (Electron, Xvfb), PostgreSQL 16 cài trực tiếp trên máy (cổng 5433, database `autogara_test`, **không dùng Docker**). Runner gốc `scripts/run.js` bắt buộc bật container Docker nên lượt này dùng bản sao chỉ bỏ bước `up()`; mọi bước còn lại (seed, backend, frontend, Cypress, kiểm tra 82 mã) giữ nguyên. Nên chạy lại `npm test` trên Docker Desktop để có bằng chứng theo đúng quy trình trong README.
+
+---
+
+# Lượt 11/11/2026 (trước khi sửa ứng dụng)
+
 ## Kết quả thực chạy
 
 Bộ chính gồm **đúng 82 mã duy nhất trong PDF**: AUTH20, ORD22, PRT22, INV18. Hai lượt chạy toàn bộ cho cùng tập Pass/Fail. Không chỉ đếm số lượng: danh mục trong `scripts/check-tests.js` đối chiếu từng mã với đúng file API/UI, phát hiện thiếu, trùng, sai vị trí hoặc spec thừa.

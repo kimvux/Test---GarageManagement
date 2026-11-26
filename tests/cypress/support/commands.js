@@ -53,7 +53,11 @@ Cypress.Commands.add('loginLocal', (role = 'quan_ly') => {
       win.localStorage.setItem('autocare_user', JSON.stringify(res.body.user));
     } });
     cy.wait('@localDashboard').its('response.statusCode').should('eq', 200);
-    cy.wait(['@localCustomers', '@localServices', '@localParts', '@localUsers']);
+    // Danh sách nhân viên (/api/users) chỉ dành cho Quản lý (TC-AUTH-18),
+    // nên giao diện chỉ tải nó khi đăng nhập bằng Quản lý.
+    const preloads = ['@localCustomers', '@localServices', '@localParts'];
+    if (role === 'quan_ly') preloads.push('@localUsers');
+    cy.wait(preloads);
     cy.get('#app').should('have.class', 'visible');
   });
 });

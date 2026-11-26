@@ -1,0 +1,543 @@
+{
+  "date": "2026-11-26T15:06:46.842Z",
+  "mode": "all",
+  "sourceCommit": "90ce04d (merge main vào test) + tests/cypress/support/commands.js trong commit chứa báo cáo này",
+  "testCaseSource": "Test Case.xlsx.pdf",
+  "node": "22.23.5",
+  "cypress": "13.17.0",
+  "database": "PostgreSQL 16 local (không Docker) / autogara_test :5433",
+  "total": 82,
+  "passed": 78,
+  "failed": 4,
+  "pending": 0,
+  "skipped": 0,
+  "runs": [
+    {
+      "spec": "cypress/e2e/ui/invoices.cy.js",
+      "tests": [
+        {
+          "id": "TC-INV-12",
+          "title": "P1 – Hóa đơn (giao diện và backend thật) > TC-INV-12 – Giao diện có đủ Tiền mặt, Chuyển khoản và Thẻ",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-17",
+          "title": "P1 – Hóa đơn (giao diện và backend thật) > TC-INV-17 – Giảm 100000 qua giao diện, thu 400000 và hiện Đã thanh toán",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-18",
+          "title": "P1 – Hóa đơn (giao diện và backend thật) > TC-INV-18 – Chỉ phiếu Hoàn thành mới có nút Lập hóa đơn",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "spec": "cypress/e2e/ui/login.cy.js",
+      "tests": [
+        {
+          "id": "TC-AUTH-20",
+          "title": "F01 – Đăng nhập (E2E) > TC-AUTH-20 – Đăng nhập qua giao diện",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "spec": "cypress/e2e/ui/orders.cy.js",
+      "tests": [
+        {
+          "id": "TC-ORD-22",
+          "title": "P1 – Phiếu sửa chữa (giao diện và backend thật) > TC-ORD-22 – Luồng tạo phiếu và đổi trạng thái qua giao diện",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "spec": "cypress/e2e/api/auth.cy.js",
+      "tests": [
+        {
+          "id": "TC-AUTH-01",
+          "title": "F01 – Xác thực (API) > TC-AUTH-01 – Đăng nhập thành công với tài khoản Quản lý",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-02",
+          "title": "F01 – Xác thực (API) > TC-AUTH-02 – Sai mật khẩu",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-03",
+          "title": "F01 – Xác thực (API) > TC-AUTH-03 – Tên đăng nhập không tồn tại, thông báo không lộ thông tin",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-04",
+          "title": "F01 – Xác thực (API) > TC-AUTH-04 – Thiếu username",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-05",
+          "title": "F01 – Xác thực (API) > TC-AUTH-05 – Thiếu password",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-06",
+          "title": "F01 – Xác thực (API) > TC-AUTH-06 – Username khác chữ hoa/thường",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-07",
+          "title": "F01 – Xác thực (API) > TC-AUTH-07 – Mật khẩu được lưu dạng băm bcrypt",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-08",
+          "title": "F01 – Xác thực (API) > TC-AUTH-08 – Gọi API không có header Authorization",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-09",
+          "title": "F01 – Xác thực (API) > TC-AUTH-09 – Token sai chữ ký",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-10",
+          "title": "F01 – Xác thực (API) > TC-AUTH-10 – Header thiếu tiền tố Bearer",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-11",
+          "title": "F01 – Xác thực (API) > TC-AUTH-11 – Thời hạn token đúng 12 giờ theo SRS",
+          "state": "failed",
+          "error": "AssertionError: exp − iat (giây): expected 28800 to equal 43200\n    at Context.eval (webpack://autogara-tests/./cypress/e2e/api/auth.cy.js:91:65)"
+        },
+        {
+          "id": "TC-AUTH-12",
+          "title": "F01 – Xác thực (API) > TC-AUTH-12 – Token đã hết hạn bị từ chối",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-13",
+          "title": "F01 – Phân quyền (API, bảng quyết định) > TC-AUTH-13 – Quy tắc R1: Lễ tân thêm nhân viên",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-14",
+          "title": "F01 – Phân quyền (API, bảng quyết định) > TC-AUTH-14 – Quy tắc R2: Quản lý thêm nhân viên",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-15",
+          "title": "F01 – Phân quyền (API, bảng quyết định) > TC-AUTH-15 – Quy tắc R3: Lễ tân thêm dịch vụ",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-16",
+          "title": "F01 – Phân quyền (API, bảng quyết định) > TC-AUTH-16 – Quy tắc R4: Lễ tân thêm phụ tùng vào kho",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-17",
+          "title": "F01 – Phân quyền (API, bảng quyết định) > TC-AUTH-17 – Quy tắc R5: Lễ tân nhập kho",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-18",
+          "title": "F01 – Phân quyền (API, bảng quyết định) > TC-AUTH-18 – Quy tắc R6: Lễ tân xem danh sách nhân viên",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-AUTH-19",
+          "title": "F01 – Phân quyền (API, bảng quyết định) > TC-AUTH-19 – Quản lý tự xoá tài khoản của mình",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "spec": "cypress/e2e/api/invoices.cy.js",
+      "tests": [
+        {
+          "id": "TC-INV-01",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-01 – Lập hóa đơn chuẩn cho O2, tổng 500000",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-02",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-02 – Giảm 100000 và chuyển khoản, tổng 400000",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-03",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-03 – Giảm đúng tổng tiền 500000, hóa đơn bằng 0",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-04",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-04 – Giảm giá vượt tổng tiền một đồng bị từ chối",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-05",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-05 – Giảm giá âm -50000 bị từ chối",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-06",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-06 – Giảm giá không phải số bị từ chối",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-07",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-07 – Phiếu O1 chưa hoàn thành không được lập hóa đơn",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-08",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-08 – Phiếu O4 đã hủy không được lập hóa đơn",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-09",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-09 – Không được lập hóa đơn lần hai cho O3",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-10",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-10 – Rollback giữ nguyên hóa đơn và trạng thái O3",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-11",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-11 – Phương thức thanh toán bitcoin bị từ chối",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-13",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-13 – Phiếu không tồn tại trả 404",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-14",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-14 – Body rỗng thiếu repair_order_id trả 400",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-15",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-15 – Hóa đơn đã lập giữ nguyên giá sau khi đổi giá S1",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-INV-16",
+          "title": "P1 – Hóa đơn và thanh toán (API thật) > TC-INV-16 – Xem hóa đơn không tồn tại trả 404",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "spec": "cypress/e2e/api/orders.cy.js",
+      "tests": [
+        {
+          "id": "TC-ORD-01",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-01 – Tạo phiếu hợp lệ",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-02",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-02 – Thiếu customer_id",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-03",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-03 – Thiếu vehicle_id",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-04",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-04 – Xe không thuộc khách hàng được chọn",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-05",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-05 – customer_id không tồn tại",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-06",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-06 – Chuyển hợp lệ: Tiếp nhận → Đang sửa",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-07",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-07 – Chuyển hợp lệ: Đang sửa → Hoàn thành",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-08",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-08 – Chuyển hợp lệ: Tiếp nhận → Huỷ",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-09",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-09 – Chuyển không hợp lệ: Đã thanh toán → Tiếp nhận",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-10",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-10 – Chuyển không hợp lệ: Huỷ → Đang sửa",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-11",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-11 – Chuyển không hợp lệ: Tiếp nhận → Hoàn thành",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-12",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-12 – Giá trị trạng thái không thuộc danh sách",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-13",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-13 – Thiếu trường status",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-14",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-14 – Huỷ phiếu có phụ tùng thì hoàn trả tồn kho",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-15",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-15 – Thêm dịch vụ, tính lại tổng tiền",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-16",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-16 – Thêm dịch vụ không tồn tại",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-17",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-17 – Thêm dịch vụ vào phiếu đã Hoàn thành",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-18",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-18 – Thêm dịch vụ vào phiếu đã thanh toán",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-19",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-19 – Thêm dịch vụ đã tạm ngưng",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-20",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-20 – Giá trong phiếu không đổi khi đổi giá dịch vụ",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-ORD-21",
+          "title": "P1 – Phiếu sửa chữa (API thật, mã TC theo PDF) > TC-ORD-21 – Xoá dịch vụ khỏi phiếu",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "spec": "cypress/e2e/api/parts.cy.js",
+      "tests": [
+        {
+          "id": "TC-PRT-01",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-01 – Thêm phụ tùng với số lượng nhỏ nhất hợp lệ",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-02",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-02 – Số lượng bằng đúng tồn kho",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-03",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-03 – Số lượng vượt tồn kho 1 đơn vị",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-04",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-04 – Số lượng bằng 0",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-05",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-05 – Số lượng âm",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-06",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-06 – Không gửi số lượng",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-07",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-07 – Số lượng không phải số",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-08",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-08 – Phụ tùng không tồn tại",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-09",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-09 – Rollback khi phiếu không tồn tại",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-10",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-10 – Xoá phụ tùng khỏi phiếu thì hoàn kho",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-11",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-11 – Xoá dòng phụ tùng không tồn tại",
+          "state": "failed",
+          "error": "AssertionError: expected 200 to equal 404\n    at Context.eval (webpack://autogara-tests/./cypress/e2e/api/parts.cy.js:143:28)"
+        },
+        {
+          "id": "TC-PRT-12",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-12 – Nhập kho số lượng hợp lệ",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-13",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-13 – Nhập kho số lượng 0",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-14",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-14 – Nhập kho số lượng âm",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-15",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-15 – Nhập kho với chuỗi chữ",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-16",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-16 – Nhập kho số thập phân",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-17",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-17 – Nhập kho cho phụ tùng không tồn tại",
+          "state": "failed",
+          "error": "AssertionError: expected 200 to equal 404\n    at Context.eval (webpack://autogara-tests/./cypress/e2e/api/parts.cy.js:191:28)"
+        },
+        {
+          "id": "TC-PRT-18",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-18 – Thêm phụ tùng thiếu tên",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-19",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-19 – Thêm phụ tùng giá âm",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-20",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-20 – Đặt mức tồn tối thiểu bằng 0",
+          "state": "failed",
+          "error": "AssertionError: expected 5 to equal 0\n    at Context.eval (webpack://autogara-tests/./cypress/e2e/api/parts.cy.js:221:34)"
+        },
+        {
+          "id": "TC-PRT-21",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-21 – Cảnh báo tồn thấp tại các giá trị biên",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-PRT-22",
+          "title": "P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật) > TC-PRT-22 – Xoá phụ tùng đã dùng trong phiếu",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    }
+  ]
+}
