@@ -1007,7 +1007,14 @@ app.get('/api/reports/revenue', auth, async (req, res) => {
     if (period === 'day') {
       // Theo ngày trong tháng
       const m = month || new Date().toISOString().slice(0, 7);
-      params = [m + '-01', m + '-31'];
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)) {
+        return res.status(400).json({ error: 'Tháng không hợp lệ' });
+      }
+      // Ngày cuối tháng thật (28/29/30/31) để tháng ngắn không báo lỗi,
+      // và dùng BETWEEN để tính đủ hóa đơn của ngày cuối tháng.
+      const [y, mo] = m.split('-').map(Number);
+      const lastDay = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+      params = [`${m}-01`, `${m}-${String(lastDay).padStart(2, '0')}`];
       query = `
         SELECT TO_CHAR(paid_at, 'DD/MM') AS label,
                COALESCE(SUM(total),0)::bigint AS revenue,
