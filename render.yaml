@@ -1,0 +1,20 @@
+# Cấu hình triển khai trên Render (Blueprint).
+# Render → New → Blueprint → chọn repo này: tự tạo 1 Web Service miễn phí
+# chạy backend Express, backend phục vụ luôn giao diện trong thư mục frontend/.
+services:
+  - type: web
+    name: autogara
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Render hỏi khi tạo: dán chuỗi kết nối PostgreSQL (Neon)
+      - key: JWT_SECRET
+        generateValue: true # Render tự sinh khoá ngẫu nhiên

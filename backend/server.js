@@ -6,6 +6,7 @@
 
 'use strict';
 
+const path     = require('path');
 const express  = require('express');
 const cors     = require('cors');
 const bcrypt   = require('bcryptjs');
@@ -288,7 +289,11 @@ async function recalcOrderTotal(client, orderId) {
 // ════════════════════════════════════════════════════════════════
 
 // ── Health check ──────────────────────────────────────────────
-app.get('/', (req, res) => res.json({ status: 'AutoCare API running 🚗' }));
+app.get('/api/health', (req, res) => res.json({ status: 'AutoCare API running 🚗' }));
+
+// ── Giao diện (frontend) ──────────────────────────────────────
+// Backend phục vụ luôn thư mục frontend, nên web chỉ cần 1 dịch vụ và 1 địa chỉ.
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // ── AUTH ──────────────────────────────────────────────────────
 app.post('/api/auth/login', async (req, res) => {

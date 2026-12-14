@@ -3,7 +3,10 @@
    ═══════════════════════════════════════════════════════════════ */
 'use strict';
 
-const API = 'https://garagemanagement-wip3.onrender.com';
+// Địa chỉ API: mặc định cùng địa chỉ với trang web (backend phục vụ luôn giao diện).
+// Khi mở giao diện riêng lúc phát triển (mở file trực tiếp hoặc Live Server cổng 5500)
+// thì gọi backend đang chạy ở máy, cổng 3000.
+const API = (location.protocol === 'file:' || location.port === '5500') ? 'http://localhost:3000' : '';
 let token = localStorage.getItem('autocare_token') || null;
 let currentUser = JSON.parse(localStorage.getItem('autocare_user') || 'null');
 
