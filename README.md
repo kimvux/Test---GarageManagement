@@ -660,8 +660,10 @@ Content-Type: application/json
 Đồ án môn **SE113.R12 — Kiểm chứng phần mềm**
 Giảng viên hướng dẫn: **Nguyễn Thị Thanh Trúc**
 
+Team members:
+
 | MSSV | Họ và tên |
-|---|---|---|
+|---|---|
 | 24520922 | Vũ Hoàng Kim |
 | 24521043 | Nguyễn Duy Mạnh |
 | 24521035 | Nguyễn Lương |
