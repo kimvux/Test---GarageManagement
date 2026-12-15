@@ -657,16 +657,15 @@ Content-Type: application/json
 
 ## 👨‍💻 Nhóm thực hiện
 
-Đồ án môn **SE104.Q26 — Nhập môn Công nghệ Phần mềm**
-Giảng viên hướng dẫn: **ThS. Huỳnh Ngọc Tín**
+Đồ án môn **SE113.R12 — Kiểm chứng phần mềm**
+Giảng viên hướng dẫn: **Nguyễn Thị Thanh Trúc**
 
-| MSSV | Họ và tên | Vai trò |
+| MSSV | Họ và tên |
 |---|---|---|
-| 24520823 | Nguyễn Đăng Khoa | Nhóm trưởng · Phân tích YC · Thiết kế CSDL |
-| 24520802 | Trương Công Khánh | Backend Node.js · REST API · PostgreSQL |
-| 24521035 | Nguyễn Lương | Frontend · UI/UX · Dashboard |
-| 24521040 | Bùi Duy Mạnh | Triển khai cloud · Kiểm thử |
-| 24521743 | Phan Công Thuận | Khảo sát · Báo cáo · Tổng hợp |
+| 24520922 | Vũ Hoàng Kim |
+| 24521043 | Nguyễn Duy Mạnh |
+| 24521035 | Nguyễn Lương |
+| 22520331 | Nguyễn Lê Bảo Duy |
 
 ---
 
@@ -677,5 +676,5 @@ Dự án này được cấp phép theo [MIT License](LICENSE).
 ---
 
 <div align="center">
-  <sub>Được xây dựng với ❤️ bởi nhóm SE104.Q26 · UIT 2025</sub>
+  <sub>Built with ❤️ by Team 4 · UIT 2026</sub>
 </div>
