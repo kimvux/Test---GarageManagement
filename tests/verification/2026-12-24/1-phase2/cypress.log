@@ -1,0 +1,239 @@
+Bat dau: 2026-12-24T05:25:52Z | lenh: npm run test:phase2 | node v22.23.5
+
+> autogara-tests@1.0.0 test:phase2
+> node scripts/run.js phase2
+
+Kiểm tra đạt: 23 file JavaScript; đúng 82 mã PDF (77 API + 5 UI), không thiếu/trùng; 5 ca dashboard riêng và 37 ca GD.
+PostgreSQL test sẵn sàng: localhost:5433/autogara_test
+✅ Database sẵn sàng
+🚗 AutoCare API running on port 3000
+Frontend test sẵn sàng: http://localhost:5500
+[950:1224/122554.664735:ERROR:node_bindings.cc(305)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[950:1224/122554.664814:ERROR:node_bindings.cc(305)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+
+DevTools listening on ws://127.0.0.1:44093/devtools/browser/cc19a2b2-47cc-4311-a565-5e0b0ef6f44c
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        13.17.0                                                                        │
+  │ Browser:        Electron 118 (headless)                                                        │
+  │ Node Version:   v22.23.5 (/opt/node22/bin/node)                                                │
+  │ Specs:          2 found (api.cy.js, ui.cy.js)                                                  │
+  │ Searched:       cypress/e2e/phase2/*.cy.js                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  api.cy.js                                                                       (1 of 2)
+[1107:1224/122618.257808:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122618.408233:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122618.410108:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122618.938000:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122618.938168:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122618.938238:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122619.298092:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  Giai đoạn 2 – API
+    ✓ TC-GD-01 – Đang sửa → Tiếp nhận (511ms)
+    ✓ TC-GD-02 – Đang sửa → Đã thanh toán (432ms)
+    ✓ TC-GD-03 – Hoàn thành → Tiếp nhận (412ms)
+    (Attempt 1 of 2) TC-GD-04 – Hoàn thành → Đang sửa
+    1) TC-GD-04 – Hoàn thành → Đang sửa
+    (Attempt 1 of 2) TC-GD-05 – Hoàn thành → Hủy
+    2) TC-GD-05 – Hoàn thành → Hủy
+    ✓ TC-GD-06 – Đã thanh toán → Đang sửa (432ms)
+    ✓ TC-GD-07 – Đã thanh toán → Hoàn thành (508ms)
+    ✓ TC-GD-08 – Đã thanh toán → Hủy (400ms)
+    ✓ TC-GD-09 – Hủy → Tiếp nhận (447ms)
+    ✓ TC-GD-10 – Hủy → Hoàn thành (380ms)
+    ✓ TC-GD-11 – Thêm dịch vụ khi đã hủy (377ms)
+    ✓ TC-GD-12 – Xóa dịch vụ khi đã hủy (411ms)
+    ✓ TC-GD-13 – Xóa phụ tùng khi đã hủy (695ms)
+    ✓ TC-GD-14 – Số lượng dịch vụ bằng 0 (569ms)
+    ✓ TC-GD-15 – Xóa nhân viên vừa tạo (763ms)
+    ✓ TC-GD-16 – Bỏ trống phương thức (542ms)
+    ✓ TC-GD-17 – Tạo khách hàng (484ms)
+    ✓ TC-GD-18 – Khách thiếu SĐT (385ms)
+    ✓ TC-GD-19 – Xe trùng biển số (421ms)
+    ✓ TC-GD-20 – Tắt dịch vụ bằng API (446ms)
+    ✓ TC-GD-21 – Lễ tân không được xóa (424ms)
+    ✓ TC-GD-22 – Ngày hẹn sai định dạng (415ms)
+    ✓ TC-GD-23 – Hẹn xe của khách khác (446ms)
+    ✓ TC-GD-24 – Tạo lịch chờ xác nhận (428ms)
+    ✓ TC-GD-25 – Đếm khách và xe (461ms)
+    (Attempt 1 of 2) TC-GD-26 – Chặn lễ tân xem doanh thu
+    3) TC-GD-26 – Chặn lễ tân xem doanh thu
+    ✓ TC-GD-27 – Doanh thu năm của quản lý (425ms)
+    ✓ TC-GD-28 – Thiếu mã phụ tùng (436ms)
+    ✓ TC-GD-29 – Phiếu hủy không trừ kho (349ms)
+    ✓ TC-GD-30 – Ngưỡng nhập bằng 3 (503ms)
+
+
+  27 passing (18s)
+  3 failing
+
+  1) Giai đoạn 2 – API
+       TC-GD-04 – Hoàn thành → Đang sửa:
+
+      AssertionError: expected 200 to equal 400
+      + expected - actual
+
+      -200
+      +400
+      
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/phase2/api.cy.js:44:30)
+
+  2) Giai đoạn 2 – API
+       TC-GD-05 – Hoàn thành → Hủy:
+
+      AssertionError: expected 200 to equal 400
+      + expected - actual
+
+      -200
+      +400
+      
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/phase2/api.cy.js:55:30)
+
+  3) Giai đoạn 2 – API
+       TC-GD-26 – Chặn lễ tân xem doanh thu:
+
+      AssertionError: expected 200 to equal 403
+      + expected - actual
+
+      -200
+      +403
+      
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/phase2/api.cy.js:286:30)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        30                                                                               │
+  │ Passing:      27                                                                               │
+  │ Failing:      3                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  6                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     17 seconds                                                                       │
+  │ Spec Ran:     api.cy.js                                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /home/claude/run24/GarageManagement/tests/cypress/screenshots/api.cy.js/Giai đoạ     (1280x720)
+     n 2 – API -- TC-GD-04 – Hoàn thành → Đang sửa (failed).png                                     
+  -  /home/claude/run24/GarageManagement/tests/cypress/screenshots/api.cy.js/Giai đoạ     (1280x720)
+     n 2 – API -- TC-GD-04 – Hoàn thành → Đang sửa (failed) (attempt 2).png                         
+  -  /home/claude/run24/GarageManagement/tests/cypress/screenshots/api.cy.js/Giai đoạ     (1280x720)
+     n 2 – API -- TC-GD-05 – Hoàn thành → Hủy (failed).png                                          
+  -  /home/claude/run24/GarageManagement/tests/cypress/screenshots/api.cy.js/Giai đoạ     (1280x720)
+     n 2 – API -- TC-GD-05 – Hoàn thành → Hủy (failed) (attempt 2).png                              
+  -  /home/claude/run24/GarageManagement/tests/cypress/screenshots/api.cy.js/Giai đoạ     (1280x720)
+     n 2 – API -- TC-GD-26 – Chặn lễ tân xem doanh thu (failed).png                                 
+  -  /home/claude/run24/GarageManagement/tests/cypress/screenshots/api.cy.js/Giai đoạ     (1280x720)
+     n 2 – API -- TC-GD-26 – Chặn lễ tân xem doanh thu (failed) (attempt 2).png                     
+
+
+  (Video)
+
+  -  Video output: /home/claude/run24/GarageManagement/tests/cypress/videos/api.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  ui.cy.js                                                                        (2 of 2)
+[1107:1224/122641.685165:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122641.688148:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122642.115961:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122642.130989:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122642.131203:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122642.486091:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  Giai đoạn 2 – Phiếu sửa chữa (giao diện và backend thật)
+[1107:1224/122644.172060:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122644.176315:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.103944:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.104307:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.111134:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.114078:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.114412:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.117041:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.246614:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.248686:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.248843:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122645.312368:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-GD-31 – Tiếp nhận, sửa và thu tiền trên cùng phiếu (7783ms)
+
+  Giai đoạn 2 – Biên HTML năm sản xuất
+[1107:1224/122651.651713:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122652.086353:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122652.087132:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122652.821393:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122652.821821:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122652.822335:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1107:1224/122652.822603:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-GD-32 – Kiểm tra HTML năm 1989 (1461ms)
+    ✓ TC-GD-33 – Kiểm tra HTML năm 1990 (807ms)
+    ✓ TC-GD-34 – Kiểm tra HTML năm 1991 (856ms)
+    ✓ TC-GD-35 – Kiểm tra HTML năm 2029 (753ms)
+    ✓ TC-GD-36 – Kiểm tra HTML năm 2030 (649ms)
+    ✓ TC-GD-37 – Kiểm tra HTML năm 2031 (638ms)
+
+
+  7 passing (13s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        7                                                                                │
+  │ Passing:      7                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     13 seconds                                                                       │
+  │ Spec Ran:     ui.cy.js                                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /home/claude/run24/GarageManagement/tests/cypress/videos/ui.cy.js.mp4
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  api.cy.js                                00:17       30       27        3        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ui.cy.js                                 00:13        7        7        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 2 failed (50%)                      00:31       37       34        3        -        -  
+
+fatal: not a git repository (or any of the parent directories): .git
+
+Đã ghi reports/latest-results.md, .json và .csv (mở bằng Excel).
+-----------|---------|----------|---------|---------|-----------------------------------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                             
+-----------|---------|----------|---------|---------|-----------------------------------------------
+All files  |   78.27 |    49.71 |   85.71 |   78.27 |                                               
+ server.js |   78.27 |    49.71 |   85.71 |   78.27 | ...72,1011-1012,1028-1039,1057-1068,1075-1076 
+-----------|---------|----------|---------|---------|-----------------------------------------------
+Ma thoat: 1 | Ket thuc: 2026-12-24T05:27:03Z

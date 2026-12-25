@@ -1,0 +1,77 @@
+{"id":"TC-AUTH-01","result":"Pass","reason":"","trace":["POST /api/auth/login 200"],"at":"2026-12-14T08:07:25.692Z"}
+{"id":"TC-AUTH-02","result":"Pass","reason":"","trace":["POST /api/auth/login 401 Sai tên đăng nhập hoặc mật khẩu"],"at":"2026-12-14T08:07:25.970Z"}
+{"id":"TC-AUTH-03","result":"Pass","reason":"","trace":["POST /api/auth/login 401 Sai tên đăng nhập hoặc mật khẩu"],"at":"2026-12-14T08:07:26.161Z"}
+{"id":"TC-AUTH-04","result":"Pass","reason":"","trace":["POST /api/auth/login 400 Thiếu thông tin"],"at":"2026-12-14T08:07:26.333Z"}
+{"id":"TC-AUTH-05","result":"Pass","reason":"","trace":["POST /api/auth/login 400 Thiếu thông tin"],"at":"2026-12-14T08:07:26.521Z"}
+{"id":"TC-AUTH-06","result":"Pass","reason":"","trace":["POST /api/auth/login 401 Sai tên đăng nhập hoặc mật khẩu"],"at":"2026-12-14T08:07:26.717Z"}
+{"id":"TC-AUTH-07","result":"Pass","reason":"","trace":[],"at":"2026-12-14T08:07:26.887Z"}
+{"id":"TC-AUTH-08","result":"Pass","reason":"","trace":["GET /api/repair-orders 401 Chưa đăng nhập"],"at":"2026-12-14T08:07:27.067Z"}
+{"id":"TC-AUTH-09","result":"Pass","reason":"","trace":["GET /api/repair-orders 401 Token không hợp lệ"],"at":"2026-12-14T08:07:27.241Z"}
+{"id":"TC-AUTH-10","result":"Pass","reason":"","trace":["POST /api/auth/login 200","GET /api/repair-orders 401 Chưa đăng nhập"],"at":"2026-12-14T08:07:27.519Z"}
+{"id":"TC-AUTH-11","result":"Fail","reason":"exp − iat (giây): expected 28800 to equal 43200","trace":["POST /api/auth/login 200"],"at":"2026-12-14T08:07:27.790Z"}
+{"id":"TC-AUTH-12","result":"Pass","reason":"","trace":["GET /api/repair-orders 401 Token không hợp lệ"],"at":"2026-12-14T08:07:27.966Z"}
+{"id":"TC-AUTH-13","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/users 403 Không có quyền"],"at":"2026-12-14T08:07:28.261Z"}
+{"id":"TC-AUTH-14","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/users 200","GET /api/users 200"],"at":"2026-12-14T08:07:28.706Z"}
+{"id":"TC-AUTH-15","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/services 403 Không có quyền"],"at":"2026-12-14T08:07:28.985Z"}
+{"id":"TC-AUTH-16","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts 403 Không có quyền"],"at":"2026-12-14T08:07:29.289Z"}
+{"id":"TC-AUTH-17","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts/1/restock 403 Không có quyền"],"at":"2026-12-14T08:07:29.589Z"}
+{"id":"TC-AUTH-18","result":"Pass","reason":"","trace":["POST /api/auth/login 200","GET /api/users 403 Không có quyền"],"at":"2026-12-14T08:07:29.876Z"}
+{"id":"TC-AUTH-19","result":"Pass","reason":"","trace":["POST /api/auth/login 200","DELETE /api/users/1 400 Không thể xóa chính mình"],"at":"2026-12-14T08:07:30.157Z"}
+{"id":"TC-ORD-01","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders 200","GET /api/repair-orders/6 200"],"at":"2026-12-14T08:07:30.464Z"}
+{"id":"TC-ORD-02","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders 400 Thiếu thông tin"],"at":"2026-12-14T08:07:30.821Z"}
+{"id":"TC-ORD-03","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders 400 Thiếu thông tin"],"at":"2026-12-14T08:07:31.144Z"}
+{"id":"TC-ORD-04","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders 400 Xe không thuộc khách hàng được chọn"],"at":"2026-12-14T08:07:31.459Z"}
+{"id":"TC-ORD-05","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders 404 Khách hàng không tồn tại"],"at":"2026-12-14T08:07:31.762Z"}
+{"id":"TC-ORD-06","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/repair-orders/1/status 200","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:32.074Z"}
+{"id":"TC-ORD-07","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/repair-orders/5/status 200","GET /api/repair-orders/5 200"],"at":"2026-12-14T08:07:32.375Z"}
+{"id":"TC-ORD-08","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/repair-orders/1/status 200","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:32.655Z"}
+{"id":"TC-ORD-09","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/repair-orders/3/status 400 Không thể chuyển phiếu từ \"Đã thanh toán\" sang \"Tiếp nhận\"","GET /api/repair-orders/3 200"],"at":"2026-12-14T08:07:32.941Z"}
+{"id":"TC-ORD-10","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/repair-orders/4/status 400 Không thể chuyển phiếu từ \"Huỷ\" sang \"Đang sửa\"","GET /api/repair-orders/4 200"],"at":"2026-12-14T08:07:33.252Z"}
+{"id":"TC-ORD-11","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/repair-orders/1/status 400 Không thể chuyển phiếu từ \"Tiếp nhận\" sang \"Hoàn thành\"","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:33.542Z"}
+{"id":"TC-ORD-12","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/repair-orders/1/status 400 Trạng thái không hợp lệ","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:33.838Z"}
+{"id":"TC-ORD-13","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/repair-orders/1/status 400 Thiếu thông tin","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:34.113Z"}
+{"id":"TC-ORD-14","result":"Pass","reason":"","trace":["POST /api/auth/login 200","GET /api/parts 200","PUT /api/repair-orders/5/status 200","GET /api/repair-orders/5 200","GET /api/parts 200"],"at":"2026-12-14T08:07:34.396Z"}
+{"id":"TC-ORD-15","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/services 200","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:34.693Z"}
+{"id":"TC-ORD-16","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/services 404 Dịch vụ không tồn tại"],"at":"2026-12-14T08:07:34.993Z"}
+{"id":"TC-ORD-17","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/2/services 400 Phiếu đang ở trạng thái \"Hoàn thành\", không thể chỉnh sửa dịch vụ/phụ tùng","GET /api/repair-orders/2 200"],"at":"2026-12-14T08:07:35.284Z"}
+{"id":"TC-ORD-18","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/3/services 400 Phiếu đang ở trạng thái \"Đã thanh toán\", không thể chỉnh sửa dịch vụ/phụ tùng","GET /api/repair-orders/3 200"],"at":"2026-12-14T08:07:35.589Z"}
+{"id":"TC-ORD-19","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/services 400 Dịch vụ đã tạm ngưng, không thể thêm vào phiếu"],"at":"2026-12-14T08:07:35.874Z"}
+{"id":"TC-ORD-20","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/services 200","PUT /api/services/1 200","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:36.162Z"}
+{"id":"TC-ORD-21","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/services 200","GET /api/repair-orders/1 200","DELETE /api/repair-orders/1/services/3 200","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:36.515Z"}
+{"id":"TC-PRT-01","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/parts 200","GET /api/parts 200"],"at":"2026-12-14T08:07:36.844Z"}
+{"id":"TC-PRT-02","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/parts 200","GET /api/parts 200"],"at":"2026-12-14T08:07:37.187Z"}
+{"id":"TC-PRT-03","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/parts 400 Không đủ tồn kho (còn 10)","GET /api/parts 200"],"at":"2026-12-14T08:07:37.539Z"}
+{"id":"TC-PRT-04","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/parts 400 Số lượng không hợp lệ","GET /api/parts 200"],"at":"2026-12-14T08:07:37.860Z"}
+{"id":"TC-PRT-05","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/parts 400 Số lượng không hợp lệ","GET /api/parts 200"],"at":"2026-12-14T08:07:38.172Z"}
+{"id":"TC-PRT-06","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/parts 200","GET /api/parts 200"],"at":"2026-12-14T08:07:38.468Z"}
+{"id":"TC-PRT-07","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/parts 400 Số lượng không hợp lệ"],"at":"2026-12-14T08:07:38.804Z"}
+{"id":"TC-PRT-08","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/1/parts 404 Phụ tùng không tồn tại"],"at":"2026-12-14T08:07:39.112Z"}
+{"id":"TC-PRT-09","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/repair-orders/99999/parts 404 Phiếu không tồn tại","GET /api/parts 200"],"at":"2026-12-14T08:07:39.443Z"}
+{"id":"TC-PRT-10","result":"Pass","reason":"","trace":["POST /api/auth/login 200","GET /api/repair-orders/5 200","DELETE /api/repair-orders/5/parts/2 200","GET /api/parts 200","GET /api/repair-orders/5 200"],"at":"2026-12-14T08:07:39.779Z"}
+{"id":"TC-PRT-11","result":"Fail","reason":"expected 200 to equal 404","trace":["POST /api/auth/login 200","DELETE /api/repair-orders/5/parts/99999 200"],"at":"2026-12-14T08:07:40.049Z"}
+{"id":"TC-PRT-12","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts/1/restock 200","GET /api/parts 200"],"at":"2026-12-14T08:07:40.335Z"}
+{"id":"TC-PRT-13","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts/1/restock 400 Số lượng không hợp lệ","GET /api/parts 200"],"at":"2026-12-14T08:07:40.627Z"}
+{"id":"TC-PRT-14","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts/1/restock 400 Số lượng không hợp lệ","GET /api/parts 200"],"at":"2026-12-14T08:07:40.915Z"}
+{"id":"TC-PRT-15","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts/1/restock 400 Số lượng không hợp lệ","GET /api/parts 200"],"at":"2026-12-14T08:07:41.211Z"}
+{"id":"TC-PRT-16","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts/1/restock 400 Số lượng phải là số nguyên","GET /api/parts 200"],"at":"2026-12-14T08:07:41.489Z"}
+{"id":"TC-PRT-17","result":"Fail","reason":"expected 200 to equal 404","trace":["POST /api/auth/login 200","POST /api/parts/99999/restock 200"],"at":"2026-12-14T08:07:41.832Z"}
+{"id":"TC-PRT-18","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts 400 Thiếu thông tin"],"at":"2026-12-14T08:07:42.157Z"}
+{"id":"TC-PRT-19","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/parts 400 Giá không hợp lệ"],"at":"2026-12-14T08:07:42.490Z"}
+{"id":"TC-PRT-20","result":"Fail","reason":"expected 5 to equal +0","trace":["POST /api/auth/login 200","POST /api/parts 200","GET /api/parts 200"],"at":"2026-12-14T08:07:42.841Z"}
+{"id":"TC-PRT-21","result":"Pass","reason":"","trace":["POST /api/auth/login 200","PUT /api/parts/4 200","GET /api/parts 200","GET /api/reports/dashboard 200","PUT /api/parts/4 200","GET /api/parts 200","GET /api/reports/dashboard 200","PUT /api/parts/4 200","GET /api/parts 200","GET /api/reports/dashboard 200"],"at":"2026-12-14T08:07:43.203Z"}
+{"id":"TC-PRT-22","result":"Pass","reason":"","trace":["POST /api/auth/login 200","DELETE /api/parts/2 400 Phụ tùng đang được sử dụng trong phiếu sửa chữa, không thể xóa"],"at":"2026-12-14T08:07:43.532Z"}
+{"id":"TC-INV-01","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 200","GET /api/invoices/2 200","GET /api/repair-orders/2 200"],"at":"2026-12-14T08:07:43.942Z"}
+{"id":"TC-INV-02","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 200","GET /api/invoices/2 200"],"at":"2026-12-14T08:07:44.276Z"}
+{"id":"TC-INV-03","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 200","GET /api/invoices/2 200"],"at":"2026-12-14T08:07:44.574Z"}
+{"id":"TC-INV-04","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 400 Giảm giá không được vượt quá tổng tiền","GET /api/repair-orders/2 200"],"at":"2026-12-14T08:07:44.891Z"}
+{"id":"TC-INV-05","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 400 Giảm giá không hợp lệ","GET /api/repair-orders/2 200"],"at":"2026-12-14T08:07:45.229Z"}
+{"id":"TC-INV-06","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 400 Giảm giá không hợp lệ","GET /api/repair-orders/2 200"],"at":"2026-12-14T08:07:45.581Z"}
+{"id":"TC-INV-07","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 400 Chỉ lập hóa đơn cho phiếu đã hoàn thành","GET /api/repair-orders/1 200"],"at":"2026-12-14T08:07:45.994Z"}
+{"id":"TC-INV-08","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 400 Phiếu đã huỷ, không thể lập hóa đơn","GET /api/repair-orders/4 200"],"at":"2026-12-14T08:07:46.336Z"}
+{"id":"TC-INV-09","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 400 Phiếu đã được thanh toán","GET /api/repair-orders/3 200"],"at":"2026-12-14T08:07:46.688Z"}
+{"id":"TC-INV-10","result":"Pass","reason":"","trace":["POST /api/auth/login 200","GET /api/invoices/1 200","POST /api/invoices 400 Phiếu đã được thanh toán","GET /api/repair-orders/3 200","GET /api/invoices/1 200"],"at":"2026-12-14T08:07:47.033Z"}
+{"id":"TC-INV-11","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 400 Phương thức thanh toán không hợp lệ","GET /api/repair-orders/2 200"],"at":"2026-12-14T08:07:47.352Z"}
+{"id":"TC-INV-13","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 404 Phiếu không tồn tại"],"at":"2026-12-14T08:07:47.668Z"}
+{"id":"TC-INV-14","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 400 Thiếu thông tin"],"at":"2026-12-14T08:07:48.028Z"}
+{"id":"TC-INV-15","result":"Pass","reason":"","trace":["POST /api/auth/login 200","POST /api/invoices 200","GET /api/invoices/2 200","PUT /api/services/1 200","GET /api/invoices/2 200"],"at":"2026-12-14T08:07:48.329Z"}
+{"id":"TC-INV-16","result":"Pass","reason":"","trace":["POST /api/auth/login 200","GET /api/invoices/99999 404 Không tìm thấy"],"at":"2026-12-14T08:07:48.621Z"}

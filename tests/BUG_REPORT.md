@@ -1,5 +1,19 @@
 # Bug Report – Garage Management
 
+## Lỗi ghi nhận ngày 24/12/2026 (test 0119639)
+
+Nguồn: `npm run test:phase2`, bằng chứng ở [verification/2026-12-24](verification/2026-12-24/README.md), đối chiếu SRS ở [DOI_CHIEU_SRS.md](verification/2026-12-24/DOI_CHIEU_SRS.md). Mức độ là đề xuất. Trạng thái New = chờ thành viên khác tái hiện.
+
+| Mã lỗi | Mã TC | Mức độ đề xuất | Bước tái hiện sau seed | Expected theo SRS | Thực tế đã quan sát | Trạng thái |
+|---|---|---|---|---|---|---|
+| BUG-ORD-013 | TC-GD-04 | Trung bình | LT: `PUT /api/repair-orders/2/status` với `{"status":"dang_sua"}`; O2 đang Hoàn thành. | `400`; O2 giữ `hoan_thanh` (Hình 3.4). | HTTP `200`, O2 thành `dang_sua`. | New |
+| BUG-ORD-014 | TC-GD-05 | Cao | LT: `PUT /api/repair-orders/2/status` với `{"status":"huy"}`; O2 đang Hoàn thành, có P1 × 2. | `400`; O2 giữ `hoan_thanh` (Hình 3.4). | HTTP `200`, O2 thành `huy`; tồn P1 tăng 10 → 12. | New |
+| M02_TC27 (mã cũ, Lab 4) | TC-GD-26 | Cao | LT: `GET /api/reports/revenue?period=year`. | `403` (SRS 2.2, 3.8.2). | HTTP `200`, trả doanh thu 50.000 đ. | Tái hiện lại |
+
+Năm lỗi cũ BUG-AUTH-001, BUG-PRT-007, BUG-PRT-010, BUG-PRT-012 và BUG-DASH-001 tái hiện lại nguyên trạng.
+
+Kết quả 14/12/2026 xem Test Case.xlsx, sheet Bug Report và System Test Defect Log trong Lab 4. Tra mã trong [log ngày 14/12](verification/2026-12-14/README.md). Các mục dưới đây lưu lịch sử Cypress tháng 11.
+
 Lượt chạy P1 ngày **11/11/2026**, báo cáo lúc **21:43:25 GMT+7**: **82 test case, 43 Pass, 39 Fail, 0 Pending, 0 Skipped**. Repo `kimvux/Test---GarageManagement`, nhánh `test`, HEAD nguồn `a408c91f5234dc74e0de913095ca53d7a79e9156`; mã sản phẩm không thay đổi so với `ba91fa7f7cffd18e691b7ad66e79bf25aed0c460`. Node `24.22.1`, Cypress `13.17.0`, PostgreSQL Docker local `autogara_test`, cổng `5433`.
 
 Nguồn expected là **Test Case.xlsx.pdf** (các nhóm TC-AUTH/ORD/PRT/INV) và **GOP_Y_LAB3.md**. Mã TC đã đối chiếu tài liệu được cung cấp. Không lấy expected từ hành vi hiện tại của ứng dụng.

@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-24T05:26:58.335Z",
+  "mode": "phase2",
+  "sourceCommit": "unknown",
+  "testCaseSource": "Test Case.xlsx.pdf",
+  "node": "22.23.5",
+  "cypress": "13.17.0",
+  "database": "PostgreSQL local / autogara_test :5433",
+  "total": 37,
+  "passed": 34,
+  "failed": 3,
+  "pending": 0,
+  "skipped": 0,
+  "runs": [
+    {
+      "spec": "cypress/e2e/phase2/api.cy.js",
+      "tests": [
+        {
+          "id": "TC-GD-01",
+          "title": "Giai đoạn 2 – API > TC-GD-01 – Đang sửa → Tiếp nhận",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-02",
+          "title": "Giai đoạn 2 – API > TC-GD-02 – Đang sửa → Đã thanh toán",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-03",
+          "title": "Giai đoạn 2 – API > TC-GD-03 – Hoàn thành → Tiếp nhận",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-04",
+          "title": "Giai đoạn 2 – API > TC-GD-04 – Hoàn thành → Đang sửa",
+          "state": "failed",
+          "error": "AssertionError: expected 200 to equal 400\n    at Context.eval (webpack://autogara-tests/./cypress/e2e/phase2/api.cy.js:44:30)"
+        },
+        {
+          "id": "TC-GD-05",
+          "title": "Giai đoạn 2 – API > TC-GD-05 – Hoàn thành → Hủy",
+          "state": "failed",
+          "error": "AssertionError: expected 200 to equal 400\n    at Context.eval (webpack://autogara-tests/./cypress/e2e/phase2/api.cy.js:55:30)"
+        },
+        {
+          "id": "TC-GD-06",
+          "title": "Giai đoạn 2 – API > TC-GD-06 – Đã thanh toán → Đang sửa",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-07",
+          "title": "Giai đoạn 2 – API > TC-GD-07 – Đã thanh toán → Hoàn thành",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-08",
+          "title": "Giai đoạn 2 – API > TC-GD-08 – Đã thanh toán → Hủy",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-09",
+          "title": "Giai đoạn 2 – API > TC-GD-09 – Hủy → Tiếp nhận",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-10",
+          "title": "Giai đoạn 2 – API > TC-GD-10 – Hủy → Hoàn thành",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-11",
+          "title": "Giai đoạn 2 – API > TC-GD-11 – Thêm dịch vụ khi đã hủy",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-12",
+          "title": "Giai đoạn 2 – API > TC-GD-12 – Xóa dịch vụ khi đã hủy",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-13",
+          "title": "Giai đoạn 2 – API > TC-GD-13 – Xóa phụ tùng khi đã hủy",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-14",
+          "title": "Giai đoạn 2 – API > TC-GD-14 – Số lượng dịch vụ bằng 0",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-15",
+          "title": "Giai đoạn 2 – API > TC-GD-15 – Xóa nhân viên vừa tạo",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-16",
+          "title": "Giai đoạn 2 – API > TC-GD-16 – Bỏ trống phương thức",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-17",
+          "title": "Giai đoạn 2 – API > TC-GD-17 – Tạo khách hàng",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-18",
+          "title": "Giai đoạn 2 – API > TC-GD-18 – Khách thiếu SĐT",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-19",
+          "title": "Giai đoạn 2 – API > TC-GD-19 – Xe trùng biển số",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-20",
+          "title": "Giai đoạn 2 – API > TC-GD-20 – Tắt dịch vụ bằng API",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-21",
+          "title": "Giai đoạn 2 – API > TC-GD-21 – Lễ tân không được xóa",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-22",
+          "title": "Giai đoạn 2 – API > TC-GD-22 – Ngày hẹn sai định dạng",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-23",
+          "title": "Giai đoạn 2 – API > TC-GD-23 – Hẹn xe của khách khác",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-24",
+          "title": "Giai đoạn 2 – API > TC-GD-24 – Tạo lịch chờ xác nhận",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-25",
+          "title": "Giai đoạn 2 – API > TC-GD-25 – Đếm khách và xe",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-26",
+          "title": "Giai đoạn 2 – API > TC-GD-26 – Chặn lễ tân xem doanh thu",
+          "state": "failed",
+          "error": "AssertionError: expected 200 to equal 403\n    at Context.eval (webpack://autogara-tests/./cypress/e2e/phase2/api.cy.js:286:30)"
+        },
+        {
+          "id": "TC-GD-27",
+          "title": "Giai đoạn 2 – API > TC-GD-27 – Doanh thu năm của quản lý",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-28",
+          "title": "Giai đoạn 2 – API > TC-GD-28 – Thiếu mã phụ tùng",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-29",
+          "title": "Giai đoạn 2 – API > TC-GD-29 – Phiếu hủy không trừ kho",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-30",
+          "title": "Giai đoạn 2 – API > TC-GD-30 – Ngưỡng nhập bằng 3",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "spec": "cypress/e2e/phase2/ui.cy.js",
+      "tests": [
+        {
+          "id": "TC-GD-31",
+          "title": "Giai đoạn 2 – Phiếu sửa chữa (giao diện và backend thật) > TC-GD-31 – Tiếp nhận, sửa và thu tiền trên cùng phiếu",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-32",
+          "title": "Giai đoạn 2 – Biên HTML năm sản xuất > TC-GD-32 – Kiểm tra HTML năm 1989",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-33",
+          "title": "Giai đoạn 2 – Biên HTML năm sản xuất > TC-GD-33 – Kiểm tra HTML năm 1990",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-34",
+          "title": "Giai đoạn 2 – Biên HTML năm sản xuất > TC-GD-34 – Kiểm tra HTML năm 1991",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-35",
+          "title": "Giai đoạn 2 – Biên HTML năm sản xuất > TC-GD-35 – Kiểm tra HTML năm 2029",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-36",
+          "title": "Giai đoạn 2 – Biên HTML năm sản xuất > TC-GD-36 – Kiểm tra HTML năm 2030",
+          "state": "passed",
+          "error": null
+        },
+        {
+          "id": "TC-GD-37",
+          "title": "Giai đoạn 2 – Biên HTML năm sản xuất > TC-GD-37 – Kiểm tra HTML năm 2031",
+          "state": "passed",
+          "error": null
+        }
+      ]
+    }
+  ]
+}

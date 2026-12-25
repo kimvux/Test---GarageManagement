@@ -1,0 +1,138 @@
+Bat dau: 2026-12-24T05:28:39Z | lenh: npm run test:dashboard | node v22.23.5
+
+> autogara-tests@1.0.0 test:dashboard
+> node scripts/run.js dashboard
+
+Kiểm tra đạt: 23 file JavaScript; đúng 82 mã PDF (77 API + 5 UI), không thiếu/trùng; 5 ca dashboard riêng và 37 ca GD.
+PostgreSQL test sẵn sàng: localhost:5433/autogara_test
+✅ Database sẵn sàng
+🚗 AutoCare API running on port 3000
+Frontend test sẵn sàng: http://localhost:5500
+[2425:1224/122841.226891:ERROR:node_bindings.cc(305)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[2425:1224/122841.226977:ERROR:node_bindings.cc(305)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+
+DevTools listening on ws://127.0.0.1:36287/devtools/browser/8a1901be-ce18-4997-8e5c-23c9f4b4b808
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        13.17.0                                                                        │
+  │ Browser:        Electron 118 (headless)                                                        │
+  │ Node Version:   v22.23.5 (/opt/node22/bin/node)                                                │
+  │ Specs:          1 found (dashboard.phase2.cy.js)                                               │
+  │ Searched:       cypress/e2e/ui/dashboard.phase2.cy.js                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  dashboard.phase2.cy.js                                                          (1 of 1)
+[2584:1224/122843.161998:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122843.190931:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122843.191415:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122843.620231:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122843.622190:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122843.625318:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122843.939608:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  Giai đoạn 2 – Dashboard theo SRS 3.8.1
+[2584:1224/122846.516354:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122846.519917:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.593552:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.596499:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.596827:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.601811:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.604746:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.608003:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.746363:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.754859:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.756577:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122847.770275:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-DASH-01 – Hiển thị số khách hàng (2813ms)
+    (Attempt 1 of 2) TC-DASH-02 – Hiển thị số xe
+[2584:1224/122855.898455:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122856.342945:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122856.344202:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122856.348233:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122856.348413:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122856.348545:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122856.348779:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    1) TC-DASH-02 – Hiển thị số xe
+[2584:1224/122902.976725:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122903.418123:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122903.418449:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122903.418651:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122903.418850:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122903.418994:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2584:1224/122903.419102:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-DASH-03 – Hiển thị số phiếu đang xử lý (797ms)
+    ✓ TC-DASH-04 – Hiển thị doanh thu hôm nay (776ms)
+    ✓ TC-DASH-05 – Hiển thị doanh thu tháng này (724ms)
+
+
+  4 passing (19s)
+  1 failing
+
+  1) Giai đoạn 2 – Dashboard theo SRS 3.8.1
+       TC-DASH-02 – Hiển thị số xe:
+     AssertionError: Timed out retrying after 6000ms: Expected to find content: '/^(Số xe|Tổng (số )?xe)$/i' within the selector: '#dash-stats .stat-label' but never did.
+      at card (webpack://autogara-tests/./cypress/e2e/ui/dashboard.phase2.cy.js:4:5)
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/ui/dashboard.phase2.cy.js:18:44)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     19 seconds                                                                       │
+  │ Spec Ran:     dashboard.phase2.cy.js                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /home/claude/run24/GarageManagement/tests/cypress/screenshots/dashboard.phase2.c     (1280x720)
+     y.js/Giai đoạn 2 – Dashboard theo SRS 3.8.1 -- TC-DASH-02 – Hiển thị số xe (fail               
+     ed).png                                                                                        
+  -  /home/claude/run24/GarageManagement/tests/cypress/screenshots/dashboard.phase2.c     (1280x720)
+     y.js/Giai đoạn 2 – Dashboard theo SRS 3.8.1 -- TC-DASH-02 – Hiển thị số xe (fail               
+     ed) (attempt 2).png                                                                            
+
+
+  (Video)
+
+  -  Video output: /home/claude/run24/GarageManagement/tests/cypress/videos/dashboard.phase2.cy.js.mp4
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  dashboard.phase2.cy.js                   00:19        5        4        1        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 1 failed (100%)                     00:19        5        4        1        -        -  
+
+fatal: not a git repository (or any of the parent directories): .git
+
+Đã ghi reports/latest-results.md, .json và .csv (mở bằng Excel).
+-----------|---------|----------|---------|---------|-----------------------------------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                             
+-----------|---------|----------|---------|---------|-----------------------------------------------
+All files  |    45.4 |    38.09 |   21.42 |    45.4 |                                               
+ server.js |    45.4 |    38.09 |   21.42 |    45.4 | ...72,1011-1012,1028-1050,1057-1068,1075-1076 
+-----------|---------|----------|---------|---------|-----------------------------------------------
+Ma thoat: 1 | Ket thuc: 2026-12-24T05:29:11Z

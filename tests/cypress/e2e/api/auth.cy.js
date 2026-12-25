@@ -64,7 +64,7 @@ describe('F01 – Xác thực (API)', () => {
     });
   });
 
-  it('TC-AUTH-09 – Token sai chữ ký', () => {
+  it('TC-AUTH-09 – Token sai định dạng', () => {
     cy.api('GET', '/api/repair-orders', null, 'abc.def.ghi').then(res => {
       expect(res.status).to.eq(401);
       expect(res.body.error).to.eq('Token không hợp lệ');
@@ -123,6 +123,12 @@ describe('F01 – Phân quyền (API, bảng quyết định)', () => {
       cy.api('GET', '/api/users', null, token).then(res => {
         expect(res.status).to.eq(200);
         expect(res.body.map(u => u.username)).to.include('nv_moi');
+        // Check a user created via the application, independently of seed hashes.
+        cy.task('db:query', {sql: 'SELECT password FROM users WHERE username=$1', params:['nv_moi']}).then(rows=>{
+          expect(rows).to.have.length(1);
+          expect(rows[0].password).to.match(/^\$2[ab]\$10\$/);
+          expect(rows[0].password).not.to.eq(NEW_STAFF.password);
+        });
       });
     });
   });

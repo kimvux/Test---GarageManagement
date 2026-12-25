@@ -12,6 +12,7 @@ const { seed } = require('./seed');
 const { check } = require('./check-tests');
 
 const SPECS = {
+  phase2: 'cypress/e2e/phase2/*.cy.js',
   all: 'cypress/e2e/{api,ui}/*.cy.js',
   api: 'cypress/e2e/api/*.cy.js',
   ui: 'cypress/e2e/ui/*.cy.js',
@@ -21,7 +22,7 @@ const SPECS = {
   parts: 'cypress/e2e/api/parts.cy.js',
   invoices: 'cypress/e2e/{api,ui}/invoices.cy.js',
 };
-const COUNTS = { all: 82, api: 77, ui: 5, auth: 20, orders: 22, parts: 22, invoices: 18, dashboard: 5 };
+const COUNTS = { phase2: 37, all: 82, api: 77, ui: 5, auth: 20, orders: 22, parts: 22, invoices: 18, dashboard: 5 };
 const LOCK = path.join(ROOT, '.test-run.lock');
 let backend, frontend, environment, databaseReady = false, locked = false, stopping;
 

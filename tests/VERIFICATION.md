@@ -1,3 +1,34 @@
+# AutoGara · 24/12/2026 · test 0119639
+
+[Bằng chứng và hướng dẫn](verification/2026-12-24/README.md) · [Đối chiếu các ca Fail với SRS](verification/2026-12-24/DOI_CHIEU_SRS.md) · [Biên bản nghiệm thu F01–F08](verification/2026-12-24/nghiem-thu/BIEN_BAN.md). Người chạy: Nguyễn Lương. Chưa xác nhận chéo.
+
+| Nhóm | Tổng | Pass | Fail |
+|---|---:|---:|---:|
+| TC-GD (30 API, 1 E2E, 6 biên HTML) | 37 | 34 | 3 |
+| Cypress P1 (77 API + 5 UI) | 82 | 78 | 4 |
+| Dashboard riêng | 5 | 4 | 1 |
+| Unit Test | 17 | 17 | 0 |
+| Nghiệm thu F01–F08 | 8 | 3 | 5 |
+
+Pending 0, Skipped 0, Blocked 0. TC-GD Fail ở 04, 05 (BUG-ORD-013, BUG-ORD-014, mới) và 26 (trùng M02_TC27). Năm ca Fail còn lại trùng lượt 14/12. c8 trên 82 ca: 81,33% câu lệnh, 74,27% nhánh, đạt ngưỡng 80% và 70%. Gộp 124 ca Cypress: 86,72% và 75,61%. Lượt này dùng PostgreSQL 16 cục bộ thay cho Docker.
+
+# AutoGara · 14/12/2026 · test 0119639
+
+[Hướng dẫn và bằng chứng](verification/2026-12-14/README.md) · 17/17 hàm đạt. Node.js chạy 77 ca API (73 đạt). Playwright chạy 5 ca giao diện (5 đạt) và 78 ca hệ thống (68 đạt). Dashboard nằm trong 78 ca. c8 đo server.js trên 160 ca ngoài bộ hàm. Lượt Cypress cùng ngày ở mục ngay dưới.
+
+## Bổ sung 14/12/2026: lượt Cypress thật
+
+[Bằng chứng và hướng dẫn](verification/2026-12-14-cypress/README.md) · [Đối chiếu các ca Fail với SRS](verification/2026-12-14-cypress/DOI_CHIEU_SRS.md). Cùng commit `0119639`, bộ test trong gói này không sửa file nào.
+
+| Nhóm | Tổng | Pass | Fail |
+|---|---:|---:|---:|
+| Unit Test | 17 | 17 | 0 |
+| Cypress P1 (77 API + 5 UI) | 82 | 78 | 4 |
+| Dashboard riêng | 5 | 4 | 1 |
+| Hệ thống Lab 4 (chạy lại bằng `ui.py`) | 78 | 68 | 10 |
+
+Pending 0, Skipped 0, Blocked 0. Fail của Cypress: TC-AUTH-11, TC-PRT-11, TC-PRT-17, TC-PRT-20 và TC-DASH-02, đều là lỗi sản phẩm. c8 trên 82 ca Cypress: 81,98% dòng, 74,5% nhánh (95,35% ở dòng trên đo trên 160 ca, gồm cả 78 ca hệ thống). TC-AUTH-14, TC-INV-12 và TC-INV-17 Pass và đã được thử ngược trên bản sao làm sai có chủ đích. Lượt này dùng PostgreSQL 16 cục bộ thay cho Docker; chi tiết trong README của thư mục bằng chứng.
+
 # Xác minh bản sửa theo Test Case.xlsx.pdf – 11/11/2026
 
 Repo nguồn: `kimvux/Test---GarageManagement`, nhánh `test`, commit `a408c91f5234dc74e0de913095ca53d7a79e9156`. Mã backend/frontend giữ nguyên. Thay đổi nằm trong `tests/`.
@@ -83,3 +114,30 @@ Windows CMD/PowerShell, macOS và chế độ tương tác Cypress Open chưa đ
 ## Dashboard bổ sung
 
 Chạy riêng `npm run test:dashboard` theo năm yêu cầu tại SRS3.8.1 trong góp ý. Các mã TC-DASH là định danh nội bộ cho nhóm bổ sung, **không thuộc82 mã PDF**. Không kiểm tra “đúng6 thẻ”. **Kết quả: 5 ca, 4 Pass / 1 Fail / 0 Pending / 0 Skipped**; Fail ở thẻ Số xe bị thiếu. Bằng chứng được lưu riêng tại `verification/2026-11-11/dashboard-results.*`.
+
+## 12/12/2026 · Kiểm thử hàm trên test 0119639
+
+Chạy từ thư mục tests bằng `node scripts/check-tests.js --unit ../backend/server.js`. Nạp nguyên định nghĩa của ba hàm và HttpError từ mã nguồn. Giả lập jwt.verify, req, res và next. Không khởi động máy chủ. Dòng kiểm tra JavaScript chỉ là kiểm tra tĩnh. Chưa chạy lại Cypress sau khi sửa.
+
+```text
+Kiểm tra đạt: 21 file JavaScript; đúng 82 mã PDF (77 API + 5 UI), không thiếu/trùng; 5 ca dashboard riêng.
+2026-12-12T09:03:10.234Z v24.24.0 server.js SHA256 d33fc466773bffd7192381455c30b23ac36e72a51f8a5d69ed747da5d34184ab
+UT-AUTH-01 PASS
+UT-AUTH-02 PASS
+UT-AUTH-03 PASS
+UT-AUTH-04 PASS
+UT-ROLE-01 PASS
+UT-ROLE-02 PASS
+UT-QTY-01 PASS
+UT-QTY-02 PASS
+UT-QTY-03 PASS
+UT-QTY-04 PASS
+UT-QTY-05 PASS
+UT-QTY-06 PASS
+UT-QTY-07 PASS
+UT-QTY-08 PASS
+UT-QTY-09 PASS
+UT-QTY-10 PASS
+UT-QTY-11 PASS
+Unit: 17 PASS, 0 FAIL
+```

@@ -1,0 +1,459 @@
+
+> autogara-tests@1.0.0 test
+> node scripts/run.js all
+
+Kiểm tra đạt: 21 file JavaScript; đúng 82 mã PDF (77 API + 5 UI), không thiếu/trùng; 5 ca dashboard riêng.
+PostgreSQL test sẵn sàng: localhost:5433/autogara_test
+✅ Tạo tài khoản admin mặc định: admin / admin123
+✅ Database sẵn sàng
+🚗 AutoCare API running on port 3000
+Frontend test sẵn sàng: http://localhost:5500
+[929:1214/173847.762163:ERROR:node_bindings.cc(305)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[929:1214/173847.762230:ERROR:node_bindings.cc(305)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+
+DevTools listening on ws://127.0.0.1:32955/devtools/browser/c53b5ecc-bf3e-46af-8035-e456f6c5a2d2
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        13.17.0                                                                        │
+  │ Browser:        Electron 118 (headless)                                                        │
+  │ Node Version:   v22.23.5 (/opt/node22/bin/node)                                                │
+  │ Specs:          7 found (ui/invoices.cy.js, ui/login.cy.js, ui/orders.cy.js, api/auth.cy.js, a │
+  │                 pi/invoices.cy.js, api/orders.cy.js, api/parts.cy.js)                          │
+  │ Searched:       cypress/e2e/{api,ui}/*.cy.js                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  ui/invoices.cy.js                                                               (1 of 7)
+[1085:1214/173854.682680:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173854.815547:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173854.819219:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173856.009459:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173856.009975:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173856.010721:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173856.637990:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  P1 – Hóa đơn (giao diện và backend thật)
+[1085:1214/173900.733389:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173900.742678:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.335013:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.338256:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.341207:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.342538:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.342737:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.342867:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.449488:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.449765:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.450171:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173902.490976:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-INV-12 – Giao diện có đủ Tiền mặt, Chuyển khoản và Thẻ (5314ms)
+[1085:1214/173906.423113:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-INV-17 – Giảm 100000 qua giao diện, thu 400000 và hiện Đã thanh toán (1677ms)
+    ✓ TC-INV-18 – Chỉ phiếu Hoàn thành mới có nút Lập hóa đơn (1584ms)
+
+
+  3 passing (9s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     8 seconds                                                                        │
+  │ Spec Ran:     ui/invoices.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  ui/login.cy.js                                                                  (2 of 7)
+[1085:1214/173909.136245:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173909.602767:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173909.609634:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173909.621144:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173909.982478:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  F01 – Đăng nhập (E2E)
+[1085:1214/173911.503548:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173911.507805:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173912.728655:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173912.729408:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173912.729560:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173912.729644:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173913.617420:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173913.622299:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173913.623823:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173913.624215:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173913.624496:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-AUTH-20 – Đăng nhập qua giao diện (3651ms)
+
+
+  1 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     ui/login.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  ui/orders.cy.js                                                                 (3 of 7)
+[1085:1214/173915.013527:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173915.430840:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173915.434693:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173915.466708:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173915.862977:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  P1 – Phiếu sửa chữa (giao diện và backend thật)
+[1085:1214/173917.721855:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173917.726922:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173918.018591:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173918.022985:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173918.171303:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173918.181198:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-ORD-22 – Luồng tạo phiếu và đổi trạng thái qua giao diện (4888ms)
+
+
+  1 passing (5s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     ui/orders.cy.js                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  api/auth.cy.js                                                                  (4 of 7)
+[1085:1214/173922.390295:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173922.824642:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173922.825380:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173922.825563:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173923.156220:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  F01 – Xác thực (API)
+    ✓ TC-AUTH-01 – Đăng nhập thành công với tài khoản Quản lý (366ms)
+    ✓ TC-AUTH-02 – Sai mật khẩu (340ms)
+    ✓ TC-AUTH-03 – Tên đăng nhập không tồn tại, thông báo không lộ thông tin (270ms)
+    ✓ TC-AUTH-04 – Thiếu username (257ms)
+    ✓ TC-AUTH-05 – Thiếu password (255ms)
+    ✓ TC-AUTH-06 – Username khác chữ hoa/thường (268ms)
+    ✓ TC-AUTH-07 – Mật khẩu được lưu dạng băm bcrypt (267ms)
+    ✓ TC-AUTH-08 – Gọi API không có header Authorization (237ms)
+    ✓ TC-AUTH-09 – Token sai định dạng (294ms)
+    ✓ TC-AUTH-10 – Header thiếu tiền tố Bearer (376ms)
+    1) TC-AUTH-11 – Thời hạn token đúng 12 giờ theo SRS
+    ✓ TC-AUTH-12 – Token đã hết hạn bị từ chối (284ms)
+
+  F01 – Phân quyền (API, bảng quyết định)
+    ✓ TC-AUTH-13 – Quy tắc R1: Lễ tân thêm nhân viên (373ms)
+    ✓ TC-AUTH-14 – Quy tắc R2: Quản lý thêm nhân viên (545ms)
+    ✓ TC-AUTH-15 – Quy tắc R3: Lễ tân thêm dịch vụ (381ms)
+    ✓ TC-AUTH-16 – Quy tắc R4: Lễ tân thêm phụ tùng vào kho (407ms)
+    ✓ TC-AUTH-17 – Quy tắc R5: Lễ tân nhập kho (418ms)
+    ✓ TC-AUTH-18 – Quy tắc R6: Lễ tân xem danh sách nhân viên (389ms)
+    ✓ TC-AUTH-19 – Quản lý tự xoá tài khoản của mình (471ms)
+
+
+  18 passing (7s)
+  1 failing
+
+  1) F01 – Xác thực (API)
+       TC-AUTH-11 – Thời hạn token đúng 12 giờ theo SRS:
+
+      exp − iat (giây)
+      + expected - actual
+
+      -28800
+      +43200
+      
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/api/auth.cy.js:91:65)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        19                                                                               │
+  │ Passing:      18                                                                               │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     7 seconds                                                                        │
+  │ Spec Ran:     api/auth.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /home/claude/lab/GarageManagement/tests/cypress/screenshots/api/auth.cy.js/F01 –     (1280x720)
+      Xác thực (API) -- TC-AUTH-11 – Thời hạn token đúng 12 giờ theo SRS (failed).png               
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  api/invoices.cy.js                                                              (5 of 7)
+[1085:1214/173932.003263:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173932.005807:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173932.597767:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173932.597984:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173932.598067:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173933.007696:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  P1 – Hóa đơn và thanh toán (API thật)
+    ✓ TC-INV-01 – Lập hóa đơn chuẩn cho O2, tổng 500000 (539ms)
+    ✓ TC-INV-02 – Giảm 100000 và chuyển khoản, tổng 400000 (488ms)
+    ✓ TC-INV-03 – Giảm đúng tổng tiền 500000, hóa đơn bằng 0 (403ms)
+    ✓ TC-INV-04 – Giảm giá vượt tổng tiền một đồng bị từ chối (499ms)
+    ✓ TC-INV-05 – Giảm giá âm -50000 bị từ chối (436ms)
+    ✓ TC-INV-06 – Giảm giá không phải số bị từ chối (479ms)
+    ✓ TC-INV-07 – Phiếu O1 chưa hoàn thành không được lập hóa đơn (447ms)
+    ✓ TC-INV-08 – Phiếu O4 đã hủy không được lập hóa đơn (478ms)
+    ✓ TC-INV-09 – Không được lập hóa đơn lần hai cho O3 (491ms)
+    ✓ TC-INV-10 – Giữ nguyên hóa đơn và trạng thái O3 khi lập trùng (506ms)
+    ✓ TC-INV-11 – Phương thức thanh toán bitcoin bị từ chối (485ms)
+    ✓ TC-INV-13 – Phiếu không tồn tại trả 404 (411ms)
+    ✓ TC-INV-14 – Body rỗng thiếu repair_order_id trả 400 (438ms)
+    ✓ TC-INV-15 – Hóa đơn đã lập giữ nguyên giá sau khi đổi giá S1 (506ms)
+    ✓ TC-INV-16 – Xem hóa đơn không tồn tại trả 404 (371ms)
+
+
+  15 passing (7s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        15                                                                               │
+  │ Passing:      15                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     7 seconds                                                                        │
+  │ Spec Ran:     api/invoices.cy.js                                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  api/orders.cy.js                                                                (6 of 7)
+[1085:1214/173942.426950:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173942.433214:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173942.435523:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173942.816945:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  P1 – Phiếu sửa chữa (API thật, mã TC theo PDF)
+    ✓ TC-ORD-01 – Tạo phiếu hợp lệ (410ms)
+    ✓ TC-ORD-02 – Thiếu customer_id (411ms)
+    ✓ TC-ORD-03 – Thiếu vehicle_id (447ms)
+    ✓ TC-ORD-04 – Xe không thuộc khách hàng được chọn (407ms)
+    ✓ TC-ORD-05 – customer_id không tồn tại (452ms)
+    ✓ TC-ORD-06 – Chuyển hợp lệ: Tiếp nhận → Đang sửa (423ms)
+    ✓ TC-ORD-07 – Chuyển hợp lệ: Đang sửa → Hoàn thành (404ms)
+    ✓ TC-ORD-08 – Chuyển hợp lệ: Tiếp nhận → Huỷ (511ms)
+    ✓ TC-ORD-09 – Chuyển không hợp lệ: Đã thanh toán → Tiếp nhận (451ms)
+    ✓ TC-ORD-10 – Chuyển không hợp lệ: Huỷ → Đang sửa (450ms)
+    ✓ TC-ORD-11 – Chuyển không hợp lệ: Tiếp nhận → Hoàn thành (472ms)
+    ✓ TC-ORD-12 – Giá trị trạng thái không thuộc danh sách (434ms)
+    ✓ TC-ORD-13 – Thiếu trường status (457ms)
+    ✓ TC-ORD-14 – Huỷ phiếu có phụ tùng thì hoàn trả tồn kho (531ms)
+    ✓ TC-ORD-15 – Thêm dịch vụ, tính lại tổng tiền (426ms)
+[1085:1214/173951.708795:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-ORD-16 – Thêm dịch vụ không tồn tại (481ms)
+    ✓ TC-ORD-17 – Thêm dịch vụ vào phiếu đã Hoàn thành (519ms)
+    ✓ TC-ORD-18 – Thêm dịch vụ vào phiếu đã thanh toán (476ms)
+    ✓ TC-ORD-19 – Thêm dịch vụ đã tạm ngưng (431ms)
+    ✓ TC-ORD-20 – Giá trong phiếu không đổi khi đổi giá dịch vụ (434ms)
+    ✓ TC-ORD-21 – Xoá dịch vụ khỏi phiếu (454ms)
+
+
+  21 passing (10s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        21                                                                               │
+  │ Passing:      21                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     10 seconds                                                                       │
+  │ Spec Ran:     api/orders.cy.js                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  api/parts.cy.js                                                                 (7 of 7)
+[1085:1214/173954.432969:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173954.911338:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173954.911567:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173954.911715:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/173955.296600:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật)
+    ✓ TC-PRT-01 – Thêm phụ tùng với số lượng nhỏ nhất hợp lệ (486ms)
+    ✓ TC-PRT-02 – Số lượng bằng đúng tồn kho (466ms)
+    ✓ TC-PRT-03 – Số lượng vượt tồn kho 1 đơn vị (514ms)
+    ✓ TC-PRT-04 – Số lượng bằng 0 (460ms)
+    ✓ TC-PRT-05 – Số lượng âm (458ms)
+    ✓ TC-PRT-06 – Không gửi số lượng (446ms)
+    ✓ TC-PRT-07 – Số lượng không phải số (424ms)
+    ✓ TC-PRT-08 – Phụ tùng không tồn tại (439ms)
+    ✓ TC-PRT-09 – Giữ nguyên kho khi phiếu không tồn tại (464ms)
+    ✓ TC-PRT-10 – Xoá phụ tùng khỏi phiếu thì hoàn kho (429ms)
+    1) TC-PRT-11 – Xoá dòng phụ tùng không tồn tại
+    ✓ TC-PRT-12 – Nhập kho số lượng hợp lệ (396ms)
+    ✓ TC-PRT-13 – Nhập kho số lượng 0 (370ms)
+    ✓ TC-PRT-14 – Nhập kho số lượng âm (378ms)
+    ✓ TC-PRT-15 – Nhập kho với chuỗi chữ (351ms)
+    ✓ TC-PRT-16 – Nhập kho số thập phân (369ms)
+    2) TC-PRT-17 – Nhập kho cho phụ tùng không tồn tại
+    ✓ TC-PRT-18 – Thêm phụ tùng thiếu tên (421ms)
+    ✓ TC-PRT-19 – Thêm phụ tùng giá âm (425ms)
+    3) TC-PRT-20 – Đặt mức tồn tối thiểu bằng 0
+    ✓ TC-PRT-21 – Cảnh báo tồn thấp tại các giá trị biên (495ms)
+[1085:1214/174007.297172:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[1085:1214/174007.298243:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-PRT-22 – Xoá phụ tùng đã dùng trong phiếu (425ms)
+
+
+  19 passing (11s)
+  3 failing
+
+  1) P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật)
+       TC-PRT-11 – Xoá dòng phụ tùng không tồn tại:
+
+      AssertionError: expected 200 to equal 404
+      + expected - actual
+
+      -200
+      +404
+      
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/api/parts.cy.js:143:28)
+
+  2) P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật)
+       TC-PRT-17 – Nhập kho cho phụ tùng không tồn tại:
+
+      AssertionError: expected 200 to equal 404
+      + expected - actual
+
+      -200
+      +404
+      
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/api/parts.cy.js:191:28)
+
+  3) P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật)
+       TC-PRT-20 – Đặt mức tồn tối thiểu bằng 0:
+     AssertionError: expected 5 to equal 0
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/api/parts.cy.js:221:34)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        22                                                                               │
+  │ Passing:      19                                                                               │
+  │ Failing:      3                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  3                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     10 seconds                                                                       │
+  │ Spec Ran:     api/parts.cy.js                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /home/claude/lab/GarageManagement/tests/cypress/screenshots/api/parts.cy.js/P1 –     (1280x720)
+      TC-PRT kho phụ tùng (API và PostgreSQL thật) -- TC-PRT-11 – Xoá dòng phụ tùng k               
+     hông tồn tại (failed).png                                                                      
+  -  /home/claude/lab/GarageManagement/tests/cypress/screenshots/api/parts.cy.js/P1 –     (1280x720)
+      TC-PRT kho phụ tùng (API và PostgreSQL thật) -- TC-PRT-17 – Nhập kho cho phụ tù               
+     ng không tồn tại (failed).png                                                                  
+  -  /home/claude/lab/GarageManagement/tests/cypress/screenshots/api/parts.cy.js/P1 –     (1280x720)
+      TC-PRT kho phụ tùng (API và PostgreSQL thật) -- TC-PRT-20 – Đặt mức tồn tối thi               
+     ểu bằng 0 (failed).png                                                                         
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  ui/invoices.cy.js                        00:08        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ui/login.cy.js                           00:03        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ui/orders.cy.js                          00:04        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✖  api/auth.cy.js                           00:07       19       18        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  api/invoices.cy.js                       00:07       15       15        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  api/orders.cy.js                         00:10       21       21        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✖  api/parts.cy.js                          00:10       22       19        3        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  2 of 7 failed (29%)                      00:53       82       78        4        -        -  
+
+
+Đã ghi reports/latest-results.md, .json và .csv (mở bằng Excel).
+-----------|---------|----------|---------|---------|-----------------------------------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                             
+-----------|---------|----------|---------|---------|-----------------------------------------------
+All files  |   81.98 |     74.5 |   85.71 |   81.98 |                                               
+ server.js |   81.98 |     74.5 |   85.71 |   81.98 | ...72,1011-1012,1028-1050,1057-1068,1075-1076 
+-----------|---------|----------|---------|---------|-----------------------------------------------

@@ -1,0 +1,28 @@
+2026-12-24T05:25:22Z
+
+> autogara-tests@1.0.0 setup
+> node scripts/setup.js
+
+
+added 126 packages, and audited 127 packages in 824ms
+
+21 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (4 moderate, 1 high, 1 critical)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+Cypress 13.17.0 is installed in /root/.cache/Cypress/13.17.0
+
+Skipping installation:
+
+  Pass the --force option if you'd like to reinstall anyway.
+
+[STARTED] Task without title.
+[TITLE]  Verified Cypress!       /root/.cache/Cypress/13.17.0/Cypress
+[SUCCESS]  Verified Cypress!       /root/.cache/Cypress/13.17.0/Cypress
+Cài đặt xong. Mở Docker Desktop rồi chạy npm test tại tests/.

@@ -101,7 +101,7 @@ describe('P1 – Hóa đơn và thanh toán (API thật)', () => {
       'da_thanh_toan', 'Phiếu đã được thanh toán');
   });
 
-  it('TC-INV-10 – Rollback giữ nguyên hóa đơn và trạng thái O3', () => {
+  it('TC-INV-10 – Giữ nguyên hóa đơn và trạng thái O3 khi lập trùng', () => {
     // Tái hiện thao tác TC-INV-09 trong chính ca này để không phụ thuộc thứ tự chạy.
     receptionist(token => {
       cy.api('GET', '/api/invoices/1', null, token).then(before => {

@@ -1,0 +1,6 @@
+2026-12-24T05:25:43Z
+
+> autogara-tests@1.0.0 check
+> node scripts/check-tests.js
+
+Kiểm tra đạt: 23 file JavaScript; đúng 82 mã PDF (77 API + 5 UI), không thiếu/trùng; 5 ca dashboard riêng và 37 ca GD.

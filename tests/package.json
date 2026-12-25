@@ -13,6 +13,7 @@
     "backend:stop": "node -e \"require('fs').writeFileSync('.stop-backend','')\"",
     "frontend": "node scripts/frontend.js",
     "seed": "node scripts/seed.js",
+    "test:phase2": "node scripts/run.js phase2",
     "test:api": "node scripts/run.js api",
     "test:ui": "node scripts/run.js ui",
     "test:dashboard": "node scripts/run.js dashboard",

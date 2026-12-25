@@ -1,0 +1,6 @@
+Task exception was never retrieved
+future: <Task finished name='Task-6599' coro=<Response.finished.<locals>.on_finished() done, defined at /usr/local/lib/python3.13/site-packages/playwright/_impl/_network.py:882> exception=Error('Target closed')>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_network.py", line 884, in on_finished
+    raise Error("Target closed")
+playwright._impl._errors.Error: Target closed

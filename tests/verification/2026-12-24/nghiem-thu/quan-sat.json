@@ -1,0 +1,402 @@
+{
+ "F03": [
+  {
+   "buoc": "Tạo phiếu",
+   "id": 6,
+   "db": [
+    [
+     "tiep_nhan",
+     "0"
+    ]
+   ]
+  },
+  {
+   "buoc": "Chuyển Đang sửa",
+   "db": [
+    [
+     "dang_sua",
+     "0"
+    ]
+   ]
+  },
+  {
+   "buoc": "Thêm dịch vụ 1 × 1",
+   "man_hinh": "ẬT VIÊN ĐƠN GIÁ THÀNH TIỀN Thay dầu Lễ tân 1 200.000 đ 200.000 đ Tổng dịch vụ: 200.000 đ Phụ tùng sử dụng Thêm PHỤ TÙNG SL ĐƠN GIÁ THÀNH TIỀN Chưa có phụ tùng Tổng kết Tiền dịch vụ 200.000 đ Tiền phụ tùng 0 đ Tổng cộng 200.000 đ Hoàn thành phiếu để lập hóa đơn",
+   "db": [
+    [
+     "dang_sua",
+     "200000"
+    ]
+   ]
+  },
+  {
+   "buoc": "Thêm dịch vụ 2 × 2",
+   "man_hinh": " Lễ tân 1 200.000 đ 200.000 đ Rửa xe Lễ tân 1 50.000 đ 100.000 đ Tổng dịch vụ: 300.000 đ Phụ tùng sử dụng Thêm PHỤ TÙNG SL ĐƠN GIÁ THÀNH TIỀN Chưa có phụ tùng Tổng kết Tiền dịch vụ 300.000 đ Tiền phụ tùng 0 đ Tổng cộng 300.000 đ Hoàn thành phiếu để lập hóa đơn",
+   "db": [
+    [
+     "dang_sua",
+     "300000"
+    ]
+   ]
+  },
+  {
+   "buoc": "Chuyển Hoàn thành",
+   "db": [
+    [
+     "hoan_thanh",
+     "300000"
+    ]
+   ],
+   "nut_them_dv": 0,
+   "dong": [
+    [
+     1,
+     1,
+     "200000"
+    ],
+    [
+     2,
+     2,
+     "50000"
+    ]
+   ]
+  }
+ ],
+ "F04": [
+  {
+   "buoc": "Danh sách dịch vụ",
+   "bang": "1 Rửa xe — 50.000 đ 60 phút Hoạt động 2 Sơn dặm — 300.000 đ 60 phút Tạm dừng 3 Thay dầu — 200.000 đ 60 phút Hoạt động",
+   "nut_moi_dong": [
+    "openServiceModal(2)",
+    "deleteService(2,'Rửa xe')"
+   ]
+  },
+  {
+   "buoc": "Mở form Sửa dịch vụ Rửa xe",
+   "o_nhap": [
+    [
+     "service-id",
+     "INPUT:hidden"
+    ],
+    [
+     "service-name",
+     "INPUT:text"
+    ],
+    [
+     "service-desc",
+     "INPUT:text"
+    ],
+    [
+     "service-price",
+     "INPUT:number"
+    ],
+    [
+     "service-duration",
+     "INPUT:number"
+    ]
+   ],
+   "nhan": "Sửa dịch vụ Tên dịch vụ * Mô tả Giá (VNĐ) * Thời gian (phút) Hủy Lưu"
+  },
+  {
+   "buoc": "Lưu form không đổi gì",
+   "db": [
+    [
+     1,
+     "Thay dầu",
+     true
+    ],
+    [
+     2,
+     "Rửa xe",
+     true
+    ],
+    [
+     3,
+     "Sơn dặm",
+     false
+    ]
+   ]
+  },
+  {
+   "buoc": "Mở và lưu Sơn dặm (đang tạm ngưng)",
+   "db": [
+    [
+     1,
+     "Thay dầu",
+     true
+    ],
+    [
+     2,
+     "Rửa xe",
+     true
+    ],
+    [
+     3,
+     "Sơn dặm",
+     true
+    ]
+   ]
+  },
+  {
+   "buoc": "Đối chứng: API tắt Rửa xe",
+   "http": 200,
+   "db": [
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "buoc": "Lịch sử dòng dịch vụ 2",
+   "truoc": 1,
+   "sau": 1,
+   "o3": [
+    [
+     "da_thanh_toan",
+     "50000"
+    ]
+   ]
+  }
+ ],
+ "F05": [
+  {
+   "buoc": "Tồn trước",
+   "ton": [
+    [
+     1,
+     "Lọc dầu",
+     10
+    ],
+    [
+     2,
+     "Má phanh",
+     5
+    ],
+    [
+     3,
+     "Bugi",
+     0
+    ],
+    [
+     4,
+     "Dầu nhớt",
+     6
+    ]
+   ]
+  },
+  {
+   "buoc": "Thêm Lọc dầu × 2 vào PS0001",
+   "ton_p1": 8,
+   "phieu": [
+    [
+     "tiep_nhan",
+     "300000"
+    ]
+   ]
+  },
+  {
+   "buoc": "Hủy PS0001",
+   "ton_p1": 10,
+   "phieu": [
+    [
+     "huy",
+     "300000"
+    ]
+   ],
+   "dong": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "buoc": "API kho sau hủy",
+   "p1": [
+    10
+   ]
+  }
+ ],
+ "F06": [
+  {
+   "buoc": "Lưu lịch lần 1",
+   "thong_bao": "Đặt lịch thành công",
+   "so_lich": 1
+  },
+  {
+   "buoc": "Lưu lịch lần 2",
+   "thong_bao": "Đặt lịch thành công Đặt lịch thành công",
+   "so_lich": 2
+  },
+  {
+   "buoc": "Kết quả",
+   "truoc": 0,
+   "lich": [
+    [
+     1,
+     1,
+     "2026-12-25 09:30:00+00:00",
+     "cho_xac_nhan"
+    ],
+    [
+     2,
+     1,
+     "2026-12-25 09:30:00+00:00",
+     "cho_xac_nhan"
+    ]
+   ]
+  }
+ ],
+ "F07": [
+  {
+   "buoc": "PS0002 trước khi thu",
+   "phieu": [
+    [
+     "hoan_thanh",
+     "500000"
+    ]
+   ],
+   "dv": [
+    [
+     1,
+     1,
+     "200000"
+    ]
+   ],
+   "pt": [
+    [
+     1,
+     2,
+     "150000"
+    ]
+   ],
+   "hd": 1
+  },
+  {
+   "buoc": "Form hóa đơn",
+   "dv": "200.000 đ",
+   "pt": "300.000 đ",
+   "tong": "500.000 đ",
+   "phuong_thuc": [
+    "💵 Tiền mặt",
+    "🏦 Chuyển khoản",
+    "💳 Thẻ"
+   ]
+  },
+  {
+   "buoc": "Thu tiền",
+   "thong_bao": "Hóa đơn đã tạo — Tổng: 500.000 đ",
+   "phieu": [
+    [
+     "da_thanh_toan",
+     "500000"
+    ]
+   ],
+   "hd": [
+    [
+     3,
+     "50000",
+     "0",
+     "0",
+     "50000",
+     "tien_mat"
+    ],
+    [
+     2,
+     "200000",
+     "300000",
+     "0",
+     "500000",
+     "tien_mat"
+    ]
+   ]
+  },
+  {
+   "buoc": "Sau khi tải lại",
+   "dong_ps2": "PS0002 51A-123.45 Toyota Vios Nguyễn Văn A 0901234567 Đã thanh toán — 500.000 đ 24/12/2026",
+   "nut_lap_hd_ps2": 0
+  },
+  {
+   "buoc": "Mở lại PS0002",
+   "nut_lap_hd": 0,
+   "o_trang_thai": 0
+  },
+  {
+   "buoc": "Đối chứng: gọi API thu lần 2",
+   "http": 400,
+   "body": {
+    "error": "Phiếu đã được thanh toán"
+   },
+   "so_hd": 1
+  },
+  {
+   "buoc": "Trang Hóa đơn",
+   "bang": "HĐ0001 Trần Thị B 59B-678.90 50.000 đ 0 đ 0 đ 50.000 đ 💵 Tiền mặt 24/12/2026 HĐ0002 Nguyễn Văn A 51A-123.45 200.000 đ 300.000 đ 0 đ 500.000 đ 💵 Tiền mặt 24/12/2026"
+  }
+ ],
+ "F08": [
+  {
+   "buoc": "Thẻ Dashboard",
+   "the": [
+    "2 Phiếu đang xử lý",
+    "2 Tổng khách hàng",
+    "5 Phiếu hôm nay",
+    "50.000 đ Doanh thu hôm nay",
+    "50.000 đ Doanh thu tháng này",
+    "2 Phụ tùng sắp hết"
+   ],
+   "db": {
+    "khach": 2,
+    "xe": 2,
+    "dang_xu_ly": 2,
+    "hd": [
+     [
+      "50000",
+      "2026-12-24 05:38:12.364159+00:00"
+     ]
+    ]
+   }
+  },
+  {
+   "buoc": "Báo cáo theo năm",
+   "the": "Tổng doanh thu 50.000 đ Doanh thu tháng này 50.000 đ Doanh thu hôm nay 50.000 đ",
+   "bang": "2026 50.000 đ 1",
+   "tong_hd_db": "50000"
+  },
+  {
+   "buoc": "Dashboard 390 px",
+   "rong_trang": 390,
+   "menu_hien": true
+  },
+  {
+   "buoc": "Trang Báo cáo 390 px, chưa cuộn",
+   "hop": {
+    "ky": {
+     "x": 321.59375,
+     "y": 82,
+     "width": 130,
+     "height": 33
+    },
+    "thang": null,
+    "nam": {
+     "x": 459.59375,
+     "y": 82,
+     "width": 130,
+     "height": 33
+    },
+    "nut_tai": {
+     "x": 597.59375,
+     "y": 85,
+     "width": 47.796875,
+     "height": 27
+    }
+   },
+   "rong_khung": 390,
+   "scroll": {
+    "doc": 390,
+    "main": 425,
+    "mainClient": 170
+   }
+  }
+ ]
+}

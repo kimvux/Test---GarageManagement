@@ -105,7 +105,7 @@ describe('P1 – TC-PRT: kho phụ tùng (API và PostgreSQL thật)', () => {
     }));
   });
 
-  it('TC-PRT-09 – Rollback khi phiếu không tồn tại', () => {
+  it('TC-PRT-09 – Giữ nguyên kho khi phiếu không tồn tại', () => {
     receptionist(token => cy.api('POST', '/api/repair-orders/99999/parts', { part_id: 1, qty: 2 }, token).then(res => {
       checkStock(token, 1, 10);
       expectCount('order_parts', 0, 'WHERE order_id=99999');

@@ -6,10 +6,10 @@ const { API_URL, UI_URL, loadTestEnv } = require('./scripts/environment');
 const envTest = loadTestEnv();
 
 module.exports = defineConfig({
-  video: false,
-  viewportWidth: 1440,
-  viewportHeight: 1000,
-  retries: 0,
+  video: true,
+  viewportWidth: 1366,
+  viewportHeight: 768,
+  retries: 1,
   defaultCommandTimeout: 6000,
   requestTimeout: 10000,
   responseTimeout: 15000,

@@ -1,0 +1,172 @@
+Kiểm tra đạt: 21 file JavaScript; đúng 82 mã PDF (77 API + 5 UI), không thiếu/trùng; 5 ca dashboard riêng.
+PostgreSQL test sẵn sàng: localhost:5433/autogara_test
+✅ Database sẵn sàng
+🚗 AutoCare API running on port 3000
+Frontend test sẵn sàng: http://localhost:5500
+[2242:1214/174109.573147:ERROR:node_bindings.cc(305)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[2242:1214/174109.573218:ERROR:node_bindings.cc(305)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+
+DevTools listening on ws://127.0.0.1:39547/devtools/browser/abc8ed0e-13d5-4ce2-8ab0-aebca1996cb9
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        13.17.0                                                                        │
+  │ Browser:        Electron 118 (headless)                                                        │
+  │ Node Version:   v22.23.5 (/opt/node22/bin/node)                                                │
+  │ Specs:          2 found (api/auth.cy.js, ui/login.cy.js)                                       │
+  │ Searched:       cypress/e2e/api/auth.cy.js, cypress/e2e/ui/login.cy.js                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  api/auth.cy.js                                                                  (1 of 2)
+[2402:1214/174111.568271:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174111.602828:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174111.603427:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174112.048646:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174112.055014:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174112.055283:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174112.389990:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  F01 – Xác thực (API)
+    ✓ TC-AUTH-01 – Đăng nhập thành công với tài khoản Quản lý (479ms)
+    ✓ TC-AUTH-02 – Sai mật khẩu (394ms)
+    ✓ TC-AUTH-03 – Tên đăng nhập không tồn tại, thông báo không lộ thông tin (247ms)
+    ✓ TC-AUTH-04 – Thiếu username (246ms)
+    ✓ TC-AUTH-05 – Thiếu password (262ms)
+    ✓ TC-AUTH-06 – Username khác chữ hoa/thường (230ms)
+    ✓ TC-AUTH-07 – Mật khẩu được lưu dạng băm bcrypt (266ms)
+    ✓ TC-AUTH-08 – Gọi API không có header Authorization (241ms)
+    ✓ TC-AUTH-09 – Token sai định dạng (252ms)
+    ✓ TC-AUTH-10 – Header thiếu tiền tố Bearer (345ms)
+    1) TC-AUTH-11 – Thời hạn token đúng 12 giờ theo SRS
+    ✓ TC-AUTH-12 – Token đã hết hạn bị từ chối (257ms)
+
+  F01 – Phân quyền (API, bảng quyết định)
+    ✓ TC-AUTH-13 – Quy tắc R1: Lễ tân thêm nhân viên (351ms)
+    2) TC-AUTH-14 – Quy tắc R2: Quản lý thêm nhân viên
+    ✓ TC-AUTH-15 – Quy tắc R3: Lễ tân thêm dịch vụ (342ms)
+    ✓ TC-AUTH-16 – Quy tắc R4: Lễ tân thêm phụ tùng vào kho (382ms)
+    ✓ TC-AUTH-17 – Quy tắc R5: Lễ tân nhập kho (346ms)
+    ✓ TC-AUTH-18 – Quy tắc R6: Lễ tân xem danh sách nhân viên (358ms)
+    ✓ TC-AUTH-19 – Quản lý tự xoá tài khoản của mình (343ms)
+
+
+  17 passing (7s)
+  2 failing
+
+  1) F01 – Xác thực (API)
+       TC-AUTH-11 – Thời hạn token đúng 12 giờ theo SRS:
+
+      exp − iat (giây)
+      + expected - actual
+
+      -28800
+      +43200
+      
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/api/auth.cy.js:91:65)
+
+  2) F01 – Phân quyền (API, bảng quyết định)
+       TC-AUTH-14 – Quy tắc R2: Quản lý thêm nhân viên:
+     AssertionError: expected '$2a$08$Vs0KQeY6q9zpTMbQZplnM.WZpI6zExNr5AOIYuaH/04w8smqH1Fs2' to match /^\$2[ab]\$10\$/
+      at Context.eval (webpack://autogara-tests/./cypress/e2e/api/auth.cy.js:129:38)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        19                                                                               │
+  │ Passing:      17                                                                               │
+  │ Failing:      2                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     7 seconds                                                                        │
+  │ Spec Ran:     api/auth.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /home/claude/lab/mut/tests/cypress/screenshots/api/auth.cy.js/F01 – Xác thực (AP     (1280x720)
+     I) -- TC-AUTH-11 – Thời hạn token đúng 12 giờ theo SRS (failed).png                            
+  -  /home/claude/lab/mut/tests/cypress/screenshots/api/auth.cy.js/F01 – Phân quyền (     (1280x720)
+     API, bảng quyết định) -- TC-AUTH-14 – Quy tắc R2 Quản lý thêm nhân viên (failed)               
+     .png                                                                                           
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  ui/login.cy.js                                                                  (2 of 2)
+[2402:1214/174121.910172:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174121.910890:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174122.343724:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174122.351945:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174122.352326:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174122.642206:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+
+
+  F01 – Đăng nhập (E2E)
+[2402:1214/174124.051065:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174124.052006:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174125.214534:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174125.219689:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174125.223674:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174125.223994:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174126.781562:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174126.970902:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174126.973122:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174126.973395:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174126.980493:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+[2402:1214/174126.983732:ERROR:socket_posix.cc(93)] CreatePlatformSocket() failed: Address family not supported by protocol (97)
+    ✓ TC-AUTH-20 – Đăng nhập qua giao diện (4340ms)
+
+
+  1 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     ui/login.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  api/auth.cy.js                           00:07       19       17        2        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ui/login.cy.js                           00:04        1        1        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 2 failed (50%)                      00:11       20       18        2        -        -  
+
+fatal: not a git repository (or any of the parent directories): .git
+
+Đã ghi reports/latest-results.md, .json và .csv (mở bằng Excel).
+-----------|---------|----------|---------|---------|-----------------------------------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                             
+-----------|---------|----------|---------|---------|-----------------------------------------------
+All files  |    46.7 |     57.4 |   21.42 |    46.7 |                                               
+ server.js |    46.7 |     57.4 |   21.42 |    46.7 | ...72,1011-1012,1028-1050,1057-1068,1075-1076 
+-----------|---------|----------|---------|---------|-----------------------------------------------

@@ -1,0 +1,221 @@
+{
+  "M02_TC27": {
+    "reports/revenue?period=year": {
+      "status": 200,
+      "body": "[{\"label\":\"2026\",\"revenue\":\"50000\",\"count\":1}]"
+    },
+    "reports/revenue?period=month&year=2026": {
+      "status": 200,
+      "body": "[{\"label\":\"12/2026\",\"revenue\":\"50000\",\"count\":1}]"
+    },
+    "reports/services": {
+      "status": 200,
+      "body": "[{\"name\":\"Rửa xe\",\"usage_count\":1,\"total_revenue\":\"50000\"},{\"name\":\"Thay dầu\",\"usage_count\":1,\"total_revenue\":\"200000\"}]"
+    },
+    "reports/dashboard": {
+      "status": 200,
+      "body": "{\"totalCustomers\":2,\"totalVehicles\":2,\"ordersToday\":5,\"revenueToday\":50000,\"revenueMonth\":50000,\"lowStockParts\":2,\"pendingOrders\":2,\"pendingAppointments\":0}"
+    },
+    "menu_bao_cao_hien_voi_le_tan": false
+  },
+  "M02_TC28": {
+    "dieu_khien_loc": [
+      {
+        "id": "report-period",
+        "tag": "SELECT",
+        "type": "select-one",
+        "visible": true,
+        "options": [
+          "Theo ngày",
+          "Theo tháng",
+          "Theo năm"
+        ]
+      },
+      {
+        "id": "report-month",
+        "tag": "INPUT",
+        "type": "month",
+        "visible": false,
+        "options": null
+      },
+      {
+        "id": "report-year",
+        "tag": "INPUT",
+        "type": "number",
+        "visible": true,
+        "options": null
+      }
+    ],
+    "so_o_chon_ngay(type=date)": 0
+  },
+  "HT14": {
+    "1_chua_cuon": {
+      "viewport": 390,
+      "windowScrollX": 0,
+      "period": {
+        "x": 322,
+        "right": 452,
+        "y": 82
+      },
+      "year": {
+        "x": 460,
+        "right": 590,
+        "y": 82
+      },
+      "nut_tai": {
+        "x": 598,
+        "right": 645,
+        "y": 85
+      },
+      "to_tien_tran_ngang": [
+        {
+          "el": "DIV.page-header",
+          "clientWidth": 122,
+          "scrollWidth": 401,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "DIV#page-reports.page.active",
+          "clientWidth": 122,
+          "scrollWidth": 401,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "MAIN#main-content.main",
+          "clientWidth": 170,
+          "scrollWidth": 425,
+          "scrollLeft": 0,
+          "overflowX": "auto"
+        },
+        {
+          "el": "DIV#app.visible",
+          "clientWidth": 390,
+          "scrollWidth": 415,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "BODY",
+          "clientWidth": 390,
+          "scrollWidth": 415,
+          "scrollLeft": 0,
+          "overflowX": "hidden"
+        }
+      ]
+    },
+    "2_sau_khi_lan_ngang_400px": {
+      "viewport": 390,
+      "windowScrollX": 0,
+      "period": {
+        "x": 67,
+        "right": 197,
+        "y": 82
+      },
+      "year": {
+        "x": 205,
+        "right": 335,
+        "y": 82
+      },
+      "nut_tai": {
+        "x": 343,
+        "right": 390,
+        "y": 85
+      },
+      "to_tien_tran_ngang": [
+        {
+          "el": "DIV.page-header",
+          "clientWidth": 122,
+          "scrollWidth": 401,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "DIV#page-reports.page.active",
+          "clientWidth": 122,
+          "scrollWidth": 401,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "MAIN#main-content.main",
+          "clientWidth": 170,
+          "scrollWidth": 425,
+          "scrollLeft": 255,
+          "overflowX": "auto"
+        },
+        {
+          "el": "DIV#app.visible",
+          "clientWidth": 390,
+          "scrollWidth": 415,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "BODY",
+          "clientWidth": 390,
+          "scrollWidth": 415,
+          "scrollLeft": 0,
+          "overflowX": "hidden"
+        }
+      ]
+    },
+    "3_sau_scrollIntoView_cua_cong_cu": {
+      "viewport": 390,
+      "windowScrollX": 0,
+      "period": {
+        "x": 67,
+        "right": 197,
+        "y": 82
+      },
+      "year": {
+        "x": 205,
+        "right": 335,
+        "y": 82
+      },
+      "nut_tai": {
+        "x": 343,
+        "right": 390,
+        "y": 85
+      },
+      "to_tien_tran_ngang": [
+        {
+          "el": "DIV.page-header",
+          "clientWidth": 122,
+          "scrollWidth": 401,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "DIV#page-reports.page.active",
+          "clientWidth": 122,
+          "scrollWidth": 401,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "MAIN#main-content.main",
+          "clientWidth": 170,
+          "scrollWidth": 425,
+          "scrollLeft": 255,
+          "overflowX": "auto"
+        },
+        {
+          "el": "DIV#app.visible",
+          "clientWidth": 390,
+          "scrollWidth": 415,
+          "scrollLeft": 0,
+          "overflowX": "visible"
+        },
+        {
+          "el": "BODY",
+          "clientWidth": 390,
+          "scrollWidth": 415,
+          "scrollLeft": 0,
+          "overflowX": "hidden"
+        }
+      ]
+    }
+  }
+}

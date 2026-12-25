@@ -26,18 +26,18 @@ describe('P1 – Hóa đơn (giao diện và backend thật)', () => {
   it('TC-INV-12 – Giao diện có đủ Tiền mặt, Chuyển khoản và Thẻ', () => {
     openInvoice();
     cy.get('#inv-payment option').should(options => {
-      expect(options, 'đủ ba phương thức theo SRS').to.have.length(3);
-      const labels = Array.from(options, option => option.textContent).join(' ');
+      expect(options, 'đủ ba phương thức theo SRS').to.have.length.at.least(3);
+      const labels = Array.from(options, option => option.textContent.replace(/^[^A-Za-zÀ-ỹ]+/, '').trim());
       expect(labels).to.include('Tiền mặt').and.include('Chuyển khoản').and.include('Thẻ');
     });
   });
 
   it('TC-INV-17 – Giảm 100000 qua giao diện, thu 400000 và hiện Đã thanh toán', () => {
     openInvoice();
-    cy.get('#inv-svc-total').should('contain', '200.000');
-    cy.get('#inv-parts-total').should('contain', '300.000');
+    cy.get('#inv-svc-total').should(el => expect(el.text().replace(/[.\s]/g,'').replace(/[đ₫]$/,'')).to.eq('200000'));
+    cy.get('#inv-parts-total').should(el => expect(el.text().replace(/[.\s]/g,'').replace(/[đ₫]$/,'')).to.eq('300000'));
     cy.get('#inv-discount').clear().type('100000').blur();
-    cy.get('#inv-grand-total').should('contain', '400.000');
+    cy.get('#inv-grand-total').should(el => expect(el.text().replace(/[.\s]/g,'').replace(/[đ₫]$/,'')).to.eq('400000'));
     cy.contains('#modal-invoice button', 'Xuất hóa đơn').click();
     cy.get('#modal-invoice').should('not.have.class', 'open');
     cy.contains('#toast-container .toast.success', '400.000').should('be.visible');

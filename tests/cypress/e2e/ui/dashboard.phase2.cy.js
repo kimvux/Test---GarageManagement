@@ -1,7 +1,10 @@
 // Giai đoạn 2, chỉ chạy npm run test:dashboard. Không đếm tổng số thẻ.
 // TC-DASH là định danh bổ sung ngoài 82 mã PDF; yêu cầu từ GOP_Y_LAB3 mục 3.8.1.
 function card(label, value) {
-  cy.contains('#dash-stats .stat-label', label).closest('.stat-card').find('.stat-value').should('contain', value);
+  cy.contains('#dash-stats .stat-label', label).closest('.stat-card').find('.stat-value').invoke('text').then(text => {
+    const actual = text.trim().replace(/[.\s]/g, '').replace(/(?:\u0111|\u20ab)$/, '');
+    expect(actual, String(label)).to.equal(value.replace(/\./g, ''));
+  });
 }
 
 describe('Giai đoạn 2 – Dashboard theo SRS 3.8.1', () => {
