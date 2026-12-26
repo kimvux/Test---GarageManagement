@@ -4,7 +4,7 @@
 
 ![AutoGara Banner](https://img.shields.io/badge/AutoGara-Garage%20Management-1A2236?style=for-the-badge&logo=car&logoColor=white)
 
-[![Live Demo](https://img.shields.io/badge/🌐%20Demo%20Online-se104gara.netlify.app-3B82F6?style=flat-square)](https://se104gara.netlify.app)
+[![Live Demo](https://img.shields.io/badge/🌐%20Demo%20Online-se104gara.netlify.app-3B82F6?style=flat-square)](https://test-garagemanagement.onrender.com)
 [![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
 [![Express](https://img.shields.io/badge/Express-4-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com)
@@ -12,7 +12,7 @@
 
 **Ứng dụng web quản lý toàn diện cho gara ô tô vừa và nhỏ tại Việt Nam**
 
-[Demo trực tuyến](https://garage-management-frontend-wnyv.onrender.com) · [Báo cáo đồ án](#) · [Hướng dẫn cài đặt](#-cài-đặt-và-chạy-local)
+[Demo trực tuyến](https://test-garagemanagement.onrender.com) · [Báo cáo đồ án](#) · [Hướng dẫn cài đặt](#-cài-đặt-và-chạy-local)
 
 </div>
 
